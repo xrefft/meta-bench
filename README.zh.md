@@ -6,6 +6,18 @@ Meta-bench 希望用尽可能小的评测，辨出最前沿模型的高下。
 
 [English](README.md)
 
+## 测试结果
+
+**Agent 框架：** Codex CLI · **裁判模型：** GPT-6.2 Sol
+
+![十个 OpenAI 模型的 Meta-bench 得分，图中标出每个模型的四次得分和算术平均](results/openai-2026-12-06/scores-zh.png)
+
+每个模型通过 Codex 对最终版题面独立作答四次，每次都从空目录中的新会话开始。GPT-6.2 Sol 按同一套标准逐份评分，评分时看不到被测模型的名称。被测模型和裁判的推理强度均为 medium。每个圆点代表一次得分，满分 6 分；深色横线和数字表示四次得分的算术平均。
+
+横轴按 2026 年 12 月 6 日的 [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/models/creators/openai) 从低到高排列，取该指数在 max 推理强度下的数值。GPT-6 Astra 与 GPT-6.2 Sol 的指数同为 57。[GPT-5.6 Sol](https://artificialanalysis.ai/models/gpt-5-6-sol) 的指数缺失，在图右侧单列。
+
+[英文图](results/openai-2026-12-06/scores-en.png) · [各轮得分与均值（CSV）](results/openai-2026-12-06/scores.csv) · [原始回答及逐项评分理由（JSONL）](results/openai-2026-12-06/responses.jsonl)
+
 ## 评分
 
 | 档位 | 分数 | 含义 |
@@ -34,7 +46,7 @@ bt functions push braintrust_scorers.py
 
 把六个评分器都挂到两个模型任务上，分别将六项得分相加，得到各自的总分（满分 6 分）。差距很小时，先人工核对两份回答和评分理由。[Braintrust 的 LLM 评分器文档](https://docs.braintrust.dev/evaluate/llm-as-a-judge)说明了五档到分数的映射，[自定义评分器文档](https://docs.braintrust.dev/evaluate/custom-code)说明了如何推送 Python 定义。默认裁判模型为 `gpt-6.2-sol`；推送前可用 `META_BENCH_JUDGE_MODEL` 改成其他模型。若只接入网关，裁判也要填写网关提供的 ID，例如 `openai/gpt-6.2-sol`。
 
-目前只准备了文件；此工作区没有 Braintrust 账号或模型 API 凭证，因此还没有线上运行结果。
+上图的数据来自 Codex。与 Claude Fable 5.2 的 Braintrust 对比尚未运行。
 
 ## 本地运行
 

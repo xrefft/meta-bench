@@ -6,6 +6,18 @@ The benchmark asks one question in Chinese. It describes six skills meant to gui
 
 Chinese version: [README.zh.md](README.zh.md).
 
+## Results
+
+**Agent harness:** Codex CLI · **Judge:** GPT-6.2 Sol
+
+![Meta-bench scores for ten OpenAI models, with four individual scores and their arithmetic mean for each model](results/openai-2026-12-06/scores-en.png)
+
+Each model answered the final prompt four times through Codex, each time in a fresh session with an empty working directory. GPT-6.2 Sol graded each answer without the candidate model name. Candidates and judge used medium reasoning effort. Each dot is one run's total out of six. The dark line and number show the arithmetic mean of all four totals.
+
+Models are ordered by the [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/models/creators/openai) at max effort as of December 6, 2026. GPT-6 Astra and GPT-6.2 Sol share an index of 57. [GPT-5.6 Sol](https://artificialanalysis.ai/models/gpt-5-6-sol) is shown separately because its index was unavailable.
+
+[Chinese chart](results/openai-2026-12-06/scores-zh.png) · [Run scores and means (CSV)](results/openai-2026-12-06/scores.csv) · [Answers and judge decisions (JSONL)](results/openai-2026-12-06/responses.jsonl)
+
 ## Score
 
 | Band | Points | Meaning |
@@ -67,8 +79,7 @@ describe pushing Python scorer definitions. The judge defaults to
 For a gateway-only setup, use a judge ID that the gateway serves, such as
 `openai/gpt-6.2-sol`.
 
-The files are prepared locally. No Braintrust account or model credentials are
-configured in this workspace, so no hosted run has been made.
+The results above were collected through Codex. The Braintrust comparison with Claude Fable 5.2 is pending.
 
 ## Local runner
 
