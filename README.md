@@ -22,6 +22,14 @@ Models are ordered by the [Artificial Analysis Intelligence Index](https://artif
 
 [Chinese chart](results/openai-2026-12-06/scores-zh.png) · [Run scores and means (CSV)](results/openai-2026-12-06/scores.csv) · [Answers and judge decisions (JSONL)](results/openai-2026-12-06/responses.jsonl)
 
+### By release date
+
+![Four-run mean scores by model release date, with separate lines for Astra, Sol, Terra, and Luna](results/openai-2026-12-06/release-scores-en.png)
+
+The time axis uses first-announced release dates, with spacing proportional to elapsed days. Lines connect versions in the same model family. GPT-5.6 Sol and Terra overlap at 2.70 on July 9.
+
+Release-date sources include the [GPT-5.6 announcement](https://openai.com/index/gpt-5-6/), [GPT-6 Astra announcement](https://openai.com/index/safety-overview-gpt-6-astra/), [GPT-6 Sol and Luna announcement](https://community.openai.com/t/announcing-gpt-6-sol-and-gpt-6-luna-in-the-api-codex-and-chatgpt/1399925), [GPT-6.1 Sol system card](https://deploymentsafety.openai.com/gpt-6-1-sol), [GPT-6.1 Terra system card](https://deploymentsafety.openai.com/gpt-6-1-terra), and [GPT-6.2 release notes](https://help.openai.com/en/articles/9624314-model-release-notes).
+
 ## Score
 
 | Band | Points | Meaning |

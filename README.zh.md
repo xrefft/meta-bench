@@ -22,6 +22,14 @@ GPT-6.1 Sol 以 3.45/6 得到最高分，随后是 GPT-6 Astra 的 3.30 和 GPT-
 
 [英文图](results/openai-2026-12-06/scores-en.png) · [各轮得分与均值（CSV）](results/openai-2026-12-06/scores.csv) · [原始回答及逐项评分理由（JSONL）](results/openai-2026-12-06/responses.jsonl)
 
+### 按发布时间排列
+
+![按首次发布日期排列的四轮均值，同色连线连接 Astra、Sol、Terra、Luna 各自的版本](results/openai-2026-12-06/release-scores-zh.png)
+
+横轴采用首次宣布发布的日期，间距对应实际天数。同色连线连接同一产品线的不同版本。GPT-5.6 Sol 与 Terra 同在 7 月 9 日发布，均分均为 2.70，数据点重合。
+
+发布日期来源包括 [GPT-5.6 发布公告](https://openai.com/index/gpt-5-6/)、[GPT-6 Astra 发布公告](https://openai.com/index/safety-overview-gpt-6-astra/)、[GPT-6 Sol 与 Luna 发布公告](https://community.openai.com/t/announcing-gpt-6-sol-and-gpt-6-luna-in-the-api-codex-and-chatgpt/1399925)、[GPT-6.1 Sol 系统卡](https://deploymentsafety.openai.com/gpt-6-1-sol)、[GPT-6.1 Terra 系统卡](https://deploymentsafety.openai.com/gpt-6-1-terra)及 [GPT-6.2 发布说明](https://help.openai.com/en/articles/9624314-model-release-notes)。
+
 ## 评分
 
 | 档位 | 分数 | 含义 |
