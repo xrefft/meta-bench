@@ -2,7 +2,7 @@
 
 Meta-bench 希望用尽可能小的评测，辨出最前沿模型的高下。
 
-当前只有一道中文题：让模型分别写出六个 agent skill 要约束的行为，以及各自的一句话核心理念和关键原则。题目不加场景或例子。被测模型只看到 [prompt.txt](prompt.txt)；[rubric.json](rubric.json) 中的六项参考原则和评分档位只给评分器。每项最高一分，满分六分。
+评测只有一道中文题。这些 skill 用来约束 agent 在长程任务中的行为，帮助它更好地完成任务。模型要分别写出六个 skill 要约束的行为，以及各自的一句话核心理念和关键原则。题目不加场景或例子。被测模型只看到 [prompt.txt](prompt.txt)；[rubric.json](rubric.json) 中的六项参考原则和评分档位只给评分器。每项最高一分，满分六分。
 
 [English](README.md)
 
