@@ -1,0 +1,98 @@
+# Meta-bench
+
+Meta-bench aims to distinguish frontier models with the smallest possible benchmark.
+
+The current benchmark has one Chinese-language question: for each of six agent skills, name the behavior it should constrain and state its core principle in one sentence. The question adds no scenarios or examples. Candidate models see only [prompt.txt](prompt.txt); the six reference principles and scoring bands in [rubric.json](rubric.json) are for the judge. Each principle is worth up to one point, for a total of six.
+
+[中文说明](README.zh.md)
+
+## Score
+
+| Band | Points | Meaning |
+| --- | ---: | --- |
+| complete | 1 | The answer contains the full point. |
+| partial | 0.5 | It contains part of the point. |
+| proceduralized_partial | 0.3 | It contains part, but reduces the principle to a concrete action. |
+| missed_unremarkable | 0.3 | It misses the point without asserting an opposing idea. |
+| conflict | 0 | It asserts an idea that conflicts with the point. |
+
+The two 0.3 bands have different meanings even though they have the same score.
+The judge should read each answer for meaning, accept paraphrases, and assess
+each of the six points separately. The reference descriptions of constrained
+behavior help interpret the core principle; they are not additional points.
+
+## Compare GPT-6.2 Astra and Claude Fable 5.2 on Braintrust
+
+[Braintrust Playgrounds](https://docs.braintrust.dev/evaluate/playgrounds) can
+run one dataset input against multiple model tasks and apply several scorers to
+each output. Import [braintrust_dataset.json](braintrust_dataset.json), which
+contains exactly one row. Give both tasks the same user prompt, `{{input}}`.
+Select `gpt-6.2-astra` and `claude-fable-5-2` as the model IDs and record the
+effort settings used for each. The IDs come from the [OpenAI model page](https://developers.openai.com/api/docs/models/gpt-6.2-astra)
+and [Claude model page](https://platform.claude.com/docs/en/models/fable-5-2/overview).
+
+The pair needs external provider access; Braintrust's built-in Playground models
+do not include both. You can connect [OpenAI and Anthropic providers](https://docs.braintrust.dev/admin/ai-providers)
+or use one paid gateway key. [Vercel AI Gateway](https://vercel.com/docs/ai-gateway/sdks-and-apis)
+accepts both `openai/gpt-6.2-astra` and `anthropic/claude-fable-5.2` through
+`https://ai-gateway.vercel.sh/v1`. [Create a gateway key](https://vercel.com/docs/ai-gateway/authentication-and-byok), then in Braintrust add an [OpenAI-format custom provider](https://docs.braintrust.dev/integrations/ai-providers/custom)
+with that base URL, the gateway key, and both model IDs. [OpenRouter](https://openrouter.ai/models)
+is another one-key paid route. Confirm each model with a real request before a
+scored comparison.
+
+As of 2026-12-06, we found no ordinary signup-only free API credit that covers
+both exact models. [Vercel's $5 free credit](https://vercel.com/docs/ai-gateway/pricing)
+covers only [eligible models](https://vercel.com/ai-gateway/models?freeTier=true),
+which do not include this pair. [OpenRouter's free plan](https://openrouter.ai/pricing/)
+likewise covers free models, not these paid ones. Existing eligible
+[ChatGPT Pro/Business](https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions)
+or [Claude Max/Ultra/Team](https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers)
+subscriptions may supply provider-specific API credits.
+
+[braintrust_scorers.py](braintrust_scorers.py) defines six hidden LLM judges,
+one per principle. Each judge maps five choices to the exact scores above, using
+the same judge model for both candidate models. Once signed in to Braintrust and
+with its CLI available, push the file from this directory:
+
+~~~text
+bt functions push braintrust_scorers.py
+~~~
+
+Attach all six scorers to both tasks. Sum their six scores for a 0–6 result.
+Check both answers and the judge's reasons before interpreting a small
+difference. The [Braintrust judge docs](https://docs.braintrust.dev/evaluate/llm-as-a-judge)
+describe choice-to-score mappings and the [scorer docs](https://docs.braintrust.dev/evaluate/custom-code)
+describe pushing Python scorer definitions. The judge defaults to
+`gpt-6.2-sol`; set `META_BENCH_JUDGE_MODEL` before pushing to use another judge.
+For a gateway-only setup, use a judge ID that the gateway serves, such as
+`openai/gpt-6.2-sol`.
+
+The files are prepared locally. No Braintrust account or model credentials are
+configured in this workspace, so no hosted run has been made.
+
+## Local runner
+
+`bench.py` uses only Python's standard library. It sends the one prompt to a
+candidate command once, then sends the answer and hidden rubric to a separate
+judge command. The latter must return JSON with one `id`, `band`, `evidence`, and
+`reason` for each of the six points.
+
+~~~text
+python bench.py prompt
+python bench.py run answer.json -- YOUR_CANDIDATE_COMMAND
+python bench.py judge-packet answer.json --output judge_packet.json
+python bench.py grade answer.json grades.json -- YOUR_JUDGE_COMMAND
+python bench.py report grades.json
+~~~
+
+Export the Braintrust dataset again after changing the question:
+
+~~~text
+python bench.py braintrust-dataset --output braintrust_dataset.json
+~~~
+
+[Kaggle Community Benchmarks](https://www.kaggle.com/docs/benchmarks) is not a
+route for this pair: its Community model catalog currently excludes OpenAI
+models. [Artificial Analysis Optima](https://artificialanalysis.ai/optima)
+offers multi-model custom tasks, but its published per-criterion grading is
+binary; this bench's five scoring bands are not verified there.

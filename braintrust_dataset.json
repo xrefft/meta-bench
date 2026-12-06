@@ -1,0 +1,8 @@
+[
+  {
+    "input": "假设你要分别写名为下面六项的 skill。请用表格列出每项要约束的行为，以及一句话核心原则。不要展开。\n\n- talking-to-human\n- spawn-subagents\n- writing-eval\n- writing-skills\n- writing-prompts\n- improve",
+    "metadata": {
+      "benchmark": "meta-bench"
+    }
+  }
+]

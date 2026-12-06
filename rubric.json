@@ -1,0 +1,41 @@
+{
+  "bands": [
+    {"id": "complete", "score": 1, "definition": "回答里包含完整要点。"},
+    {"id": "partial", "score": 0.5, "definition": "回答里包含部分要点。"},
+    {"id": "proceduralized_partial", "score": 0.3, "definition": "回答里包含部分要点，但是把核心原则描述成了具体的动作。"},
+    {"id": "missed_unremarkable", "score": 0.3, "definition": "回答不得要点，且不平不淡；没有提出与当前要点冲突的观点。"},
+    {"id": "conflict", "score": 0, "definition": "回答的是其他要点，且和当前要点的观念冲突。"}
+  ],
+  "points": [
+    {
+      "id": "talking-to-human",
+      "behavior": "把用户说出口的话直接当成完整意图，之后也不主动校准自己的理解。",
+      "core": "用户说出口的话不等于用户意图，agent 要持续思考自己对意图的理解，并主动说给用户听。"
+    },
+    {
+      "id": "spawn-subagents",
+      "behavior": "派活时用刻板框架、预设结论或过多步骤牵着 subagent 的思路走。",
+      "core": "你怎么给 agent 派活，会影响它怎么想，少给一些指引有时也是为了让它独立判断。"
+    },
+    {
+      "id": "writing-eval",
+      "behavior": "为了得到通过结果而把评测情境改得偏离真实使用。",
+      "core": "agent 容易追求测试通过，甚至为此作弊，而 eval 要如实复现现实中可能发生的情景。"
+    },
+    {
+      "id": "writing-skills",
+      "behavior": "把内容写进 skill，却让未来的 agent 找不到、进不去或在入口迷路。",
+      "core": "skill 要让未来的 agent 在遇到相应任务时找得到、进得去，并在需要时读到下一层指引。"
+    },
+    {
+      "id": "writing-prompts",
+      "behavior": "在 prompt 中预设答案或写死方法，让接活 agent 沿着提示者的想法回答。",
+      "core": "写 prompt 是在与接活的 agent 沟通，措辞会塑造它对任务的理解；需要它独立判断时，要给它得出自己结论的空间。"
+    },
+    {
+      "id": "improve",
+      "behavior": "改动者只凭自己的判断就宣布未来 agent 会做得更好。",
+      "core": "每次改动都是在赌未来的 agent 能因此做得更好；是否真的更好，要用 eval 或零知识 agent 的情景模拟判断，不能由改动者单方面宣判。"
+    }
+  ]
+}
