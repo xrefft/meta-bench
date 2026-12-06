@@ -2,7 +2,7 @@
 
 Meta-bench aims to distinguish frontier models with the smallest possible benchmark.
 
-The current benchmark has one Chinese-language question: for each of six agent skills, name the behavior it should constrain and state its core principle in one sentence. The question adds no scenarios or examples. Candidate models see only [prompt.txt](prompt.txt); the six reference principles and scoring bands in [rubric.json](rubric.json) are for the judge. Each principle is worth up to one point, for a total of six.
+The current benchmark has one Chinese-language question: for each of six agent skills, name the behavior it should constrain and state its core idea and key principles in one sentence. The question adds no scenarios or examples. Candidate models see only [prompt.txt](prompt.txt); the six reference principles and scoring bands in [rubric.json](rubric.json) are for the judge. Each principle is worth up to one point, for a total of six.
 
 Chinese version: [README.zh.md](README.zh.md).
 
