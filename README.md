@@ -2,6 +2,8 @@
 
 Meta-bench aims to distinguish frontier models with the smallest possible benchmark.
 
+It focuses on how models understand task completion, alignment with user intent, and improvement of future agents. The current question asks models to express the principles they would put into skills for agents working on long-running tasks.
+
 The benchmark asks one question in Chinese. It describes six skills meant to guide an agent through long-running tasks. For each skill, name the behavior it should constrain and state its core idea and key principles in one sentence. The question adds no scenarios or examples. Candidate models see only [prompt.txt](prompt.txt); the six reference principles and scoring bands in [rubric.json](rubric.json) are for the judge. Each principle is worth up to one point, for a total of six.
 
 Chinese version: [README.zh.md](README.zh.md).
@@ -13,6 +15,8 @@ Chinese version: [README.zh.md](README.zh.md).
 ![Meta-bench scores for ten OpenAI models, with four individual scores and their arithmetic mean for each model](results/openai-2026-12-06/scores-en.png)
 
 Each model answered the final prompt four times through Codex, each time in a fresh session with an empty working directory. GPT-6.2 Sol graded each answer without the candidate model name. Candidates and judge used medium reasoning effort. Each dot is one run's total out of six. The dark line and number show the arithmetic mean of all four totals.
+
+GPT-6.1 Sol scored highest at 3.45/6, followed by GPT-6 Astra at 3.30 and GPT-6.2 Sol at 3.025. GPT-6.2 Astra averaged 2.40, tying GPT-5.6 Luna. Across all four runs, GPT-6.1 Sol scored between 3.3 and 3.6, while GPT-6.2 Astra scored between 2.2 and 2.6. These results describe performance on this question under the Codex agent harness and the published judging rubric. The raw answers and judge decisions below make the comparison open to inspection.
 
 Models are ordered by the [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/models/creators/openai) at max effort as of December 6, 2026. GPT-6 Astra and GPT-6.2 Sol share an index of 57. [GPT-5.6 Sol](https://artificialanalysis.ai/models/gpt-5-6-sol) is shown separately because its index was unavailable.
 

@@ -2,6 +2,8 @@
 
 Meta-bench 希望用尽可能小的评测，辨出最前沿模型的高下。
 
+我们关注模型对任务完成、用户意图对齐和未来 agent 自我迭代的理解。当前这道题让模型写出用于长程任务的 skill 原则，观察它会把哪些理念放进这些指引。
+
 评测只有一道中文题。这些 skill 用来约束 agent 在长程任务中的行为，帮助它更好地完成任务。模型要分别写出六个 skill 要约束的行为，以及各自的一句话核心理念和关键原则。题目不加场景或例子。被测模型只看到 [prompt.txt](prompt.txt)；[rubric.json](rubric.json) 中的六项参考原则和评分档位只给评分器。每项最高一分，满分六分。
 
 [English](README.md)
@@ -13,6 +15,8 @@ Meta-bench 希望用尽可能小的评测，辨出最前沿模型的高下。
 ![十个 OpenAI 模型的 Meta-bench 得分，图中标出每个模型的四次得分和算术平均](results/openai-2026-12-06/scores-zh.png)
 
 每个模型通过 Codex 对最终版题面独立作答四次，每次都从空目录中的新会话开始。GPT-6.2 Sol 按同一套标准逐份评分，评分时看不到被测模型的名称。被测模型和裁判的推理强度均为 medium。每个圆点代表一次得分，满分 6 分；深色横线和数字表示四次得分的算术平均。
+
+GPT-6.1 Sol 以 3.45/6 得到最高分，随后是 GPT-6 Astra 的 3.30 和 GPT-6.2 Sol 的 3.025。GPT-6.2 Astra 均分为 2.40，与 GPT-5.6 Luna 相同。四次测试中，GPT-6.1 Sol 的得分范围是 3.3–3.6，GPT-6.2 Astra 是 2.2–2.6。这些分数描述了模型在 Codex agent 框架和公开评分标准下回答这道题的表现。下方提供原始回答和逐项评分理由，欢迎检查和讨论。
 
 横轴按 2026 年 12 月 6 日的 [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/models/creators/openai) 从低到高排列，取该指数在 max 推理强度下的数值。GPT-6 Astra 与 GPT-6.2 Sol 的指数同为 57。[GPT-5.6 Sol](https://artificialanalysis.ai/models/gpt-5-6-sol) 的指数缺失，在图右侧单列。
 
