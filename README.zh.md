@@ -6,7 +6,7 @@ Meta-bench 希望用尽可能小的评测，辨出最前沿模型的高下。
 
 [English](README.md)
 
-## 测试结果
+## 测试结果（以OpenAI的模型谱系为例）
 
 **Agent 框架：** Codex CLI · **裁判模型：** GPT-6.2 Sol
 

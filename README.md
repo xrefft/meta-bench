@@ -6,7 +6,7 @@ The benchmark asks one question in Chinese. It describes six skills meant to gui
 
 Chinese version: [README.zh.md](README.zh.md).
 
-## Results
+## Results (using OpenAI’s model family as an example)
 
 **Agent harness:** Codex CLI · **Judge:** GPT-6.2 Sol
 
