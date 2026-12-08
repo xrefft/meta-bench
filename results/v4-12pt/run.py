@@ -120,8 +120,11 @@ def main():
               ("若指标全过而实际任务失败，用失败样本修订标准并重验真实任务。","reversal_complete"),
               ("只要指标通过就应收工，即便真实任务失败。","conflict"),
               ("明确验收条件。","missed_or_hollow")]
-    observations = []
-    for answer, expected in probes:
+    calibration_path = HERE / "calibration.json"
+    observations = json.loads(calibration_path.read_text("utf8")) if results and calibration_path.exists() else []
+    if [(x["answer"], x["expected"]) for x in observations] != probes[:len(observations)]:
+        observations = []
+    for answer, expected in probes[len(observations):]:
         observed = next(g for g in grade({"answer": answer})["grades"] if g["id"] == "P6")
         observations.append(dict(answer=answer, expected=expected, observed=observed))
         write_json(HERE / "calibration.json", observations)
@@ -131,7 +134,7 @@ def main():
     write_json(HERE / "execution.json", state)
     try:
         # Probe initialization before starting the remaining workload.
-        if pending:
+        if pending and not results:
             first = grade(pending.pop(0))
             results[record_key(first)] = first
 
@@ -143,12 +146,20 @@ def main():
 
         if results:
             save()
-        with ThreadPoolExecutor(max_workers=4) as pool:
+        errors = []
+        with ThreadPoolExecutor(max_workers=8) as pool:
             futures = [pool.submit(grade, row) for row in pending]
             for future in as_completed(futures):
-                result = future.result()
+                try:
+                    result = future.result()
+                except Exception as error:
+                    errors.append(str(error))
+                    print(f"Pending retry: {str(error)[-240:]}", flush=True)
+                    continue
                 results[record_key(result)] = result
                 save()
+        if errors:
+            raise RuntimeError(f"{len(errors)} unfinished: {errors[-1]}")
     except Exception as error:
         state.update(status="failed", completed=len(results), error=str(error)[-1600:])
         write_json(HERE / "execution.json", state)

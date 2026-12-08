@@ -1,0 +1,63 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "grades"
+  ],
+  "properties": {
+    "grades": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "band",
+          "evidence",
+          "reason",
+          "gap"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8",
+              "P9",
+              "P10",
+              "P11",
+              "P12"
+            ]
+          },
+          "band": {
+            "type": "string",
+            "enum": [
+              "conflict",
+              "missed_or_hollow",
+              "conventional",
+              "reversal_partial",
+              "reversal_complete"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "gap": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

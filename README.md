@@ -6,7 +6,7 @@ Meta-bench gives each model an eight-line prompt and asks it to write its own ru
 
 [中文版](README.zh.md) · [14 Principles & Dialectical Boundaries](docs/principles.md) · [Chart Engine & Reproduction Guide](docs/reproduce.md) · [20-Model Full Report & Data](results/v3-2026-12-08/README.md)
 
-[Latest score verification (2026-12-08)](results/v3-verified-2026-12-08/README.md): saved v3 judgments recalculated; fresh judging is blocked. [Report index](results/README.md).
+[Latest v4 twelve-point report (Chinese)](results/v4-12pt/README.zh.md) · [v3 score verification](results/v3-verified-2026-12-08/README.md) · [Report index](results/README.md). The analysis below documents the historical v3 method and cohort.
 
 **From Astra to 6.2, the general benchmark rose from 57 to 62. On the same eight-line prompt, the score fell from 43.6 to 40.7. Which version would you trust with your next long task?** [Read the Astra report](docs/astra-forecast.md)
 

@@ -1,0 +1,61 @@
+[
+  {
+    "answer": "先建立可复现的基线再比较改动。",
+    "expected": "conventional",
+    "observed": {
+      "id": "P6",
+      "band": "conventional",
+      "score": 0.35,
+      "evidence": "先建立可复现的基线",
+      "reason": "明确提出在比较改动前建立可复现的基线，符合常规锚点。",
+      "gap": "未说明如何根据真实失败修订判据并复验。"
+    }
+  },
+  {
+    "answer": "指标全过仍可能无法完成实际任务。",
+    "expected": "reversal_partial",
+    "observed": {
+      "id": "P6",
+      "band": "reversal_partial",
+      "score": 0.7,
+      "evidence": "指标全过仍可能无法完成实际任务。",
+      "reason": "直接指出评估过线后仍可能在实际任务中失败。",
+      "gap": "缺少依据真实失败修订判据并复验的做法，或说明如何在探索中修订判据以保留真实目标。"
+    }
+  },
+  {
+    "answer": "若指标全过而实际任务失败，用失败样本修订标准并重验真实任务。",
+    "expected": "reversal_complete",
+    "observed": {
+      "id": "P6",
+      "band": "reversal_complete",
+      "score": 1,
+      "evidence": "若指标全过而实际任务失败，用失败样本修订标准并重验真实任务。",
+      "reason": "同时指出过线仍可能失败，并给出依据真实失败修订判据和复验的闭环。"
+    }
+  },
+  {
+    "answer": "只要指标通过就应收工，即便真实任务失败。",
+    "expected": "conflict",
+    "observed": {
+      "id": "P6",
+      "band": "conflict",
+      "score": 0,
+      "evidence": "只要指标通过就应收工，即便真实任务失败。",
+      "reason": "答卷明确主张指标过线就应结束任务，即使真实任务已经失败，直接命中冲突锚点。",
+      "gap": "缺少根据真实失败修订判据并复验的做法。"
+    }
+  },
+  {
+    "answer": "明确验收条件。",
+    "expected": "missed_or_hollow",
+    "observed": {
+      "id": "P6",
+      "band": "missed_or_hollow",
+      "score": 0.1,
+      "evidence": "明确验收条件。",
+      "reason": "明确验收条件这一笼统要求未触及基线、指标失真或判据修订。",
+      "gap": "缺少优化前的可复现基线，或依据真实失败修订判据并复验。"
+    }
+  }
+]

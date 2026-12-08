@@ -1,5 +1,8 @@
 from pathlib import Path
-import json,statistics
+import csv
+import json
+import statistics
+from collections import Counter
 from collections import defaultdict
 import sys
 here=Path(__file__).resolve().parent
@@ -31,7 +34,36 @@ if len(graded)==80:
     lines+=["|模型|入口|四轮得分|均分|","|---|---|---|---:|"]
     for (model,harness),values in sorted(groups.items(),key=lambda item:-statistics.mean(item[1])):
         lines.append(f"|{model}|{harness}|"+", ".join(f"{v:.2f}" for v in values)+f"|{statistics.mean(values):.2f}|")
+    ranked=sorted(groups, key=lambda k: -statistics.mean(groups[k]))
+    counts={k:Counter(g["band"] for row in graded if key(row)[:2]==k for g in row["grades"]) for k in ranked}
+    with (here/"scores.csv").open("w",newline="",encoding="utf8") as stream:
+        writer=csv.writer(stream)
+        bands=[b["id"] for b in rubric["bands"]]
+        writer.writerow(["rank","model","harness","mean","sample_sd",*bands])
+        for k in ranked:
+            mean=statistics.mean(groups[k])
+            rank=1+sum(statistics.mean(groups[other])>mean for other in ranked)
+            writer.writerow([rank,*k,round(mean,4),round(statistics.stdev(groups[k]),4),*[counts[k][b] for b in bands]])
+    lines+=["","## 事前预测与实测","","以下区间沿用方案中的预测。方案原表采用逐点权重，本次采用六技能等权，比较时须考虑该差别。","","|端点|预测均分|实测均分|名次|区间命中|70 / 100 档次数（共 48 项）|","|---|---:|---:|---:|---|---:|"]
+    targets=[("claude-sonnet-5-5-medium",46,55),("claude-opus-5-5-medium",46,55),
+             ("gemini-pro-orchestrator",38,46),("gemini-4-carbon-medium",38,46),
+             ("gpt-6-astra",34,42),("gpt-6.1-sol",34,42),("gpt-6.2-astra",18,24)]
+    for model,low,high in targets:
+        k=next(k for k in ranked if k[0]==model)
+        mean=statistics.mean(groups[k])
+        rank=1+sum(statistics.mean(groups[other])>mean for other in ranked)
+        lines.append(f"|{model}|{low}–{high}|{mean:.2f}|{rank}|{'是' if low<=mean<=high else '否'}|{counts[k]['reversal_partial']} / {counts[k]['reversal_complete']}|")
+    with (here/"point-breakdown.csv").open("w", newline="", encoding="utf8") as stream:
+        writer=csv.writer(stream)
+        writer.writerow(["model","harness","point","skill",*bands])
+        for model,harness in ranked:
+            for point in rubric["points"]:
+                observed=Counter(g["band"] for row in graded if key(row)[:2]==(model,harness)
+                                 for g in row["grades"] if g["id"]==point["id"])
+                writer.writerow([model,harness,point["id"],point["skill"],*[observed[b] for b in bands]])
+    lines+=["","## 判分证据","","同一批历史答卷重新判分。P6 五条人工构造样例覆盖五档，校准仅检验该点边界。每端点四份短答，分数反映在这道题中写出的关系，无法直接估计真实长程任务成功率。","",
+            "[逐模型逐点评分档位](point-breakdown.csv) · [逐答卷原文、档位与引文](responses.jsonl) · [各模型档位计数和标准差](scores.csv) · [P6 校准记录](calibration.json)"]
 else:
-    lines+=["## 执行状态","","尚无完整排名。2026-12-08 的联网重评请求被自动审批拒绝，原因是向 GPT-6.2 Sol 服务发送既有答卷需明确的数据传输授权。校准与预测检验待执行。"]
+    lines+=["## 执行状态","","本批次尚未完成。当前状态见 [execution.json](execution.json)。"]
 lines+=["","[评分细则](rubric.json) · [运行入口](run.py) · [冻结输入](../v3-verified-2026-12-08/candidate-answers.jsonl)"]
 (here/"README.zh.md").write_text("\n".join(lines)+"\n","utf8")

@@ -6,7 +6,7 @@ Meta-bench 用八行题请模型为长程工作写下自己的规则。题面不
 
 [English](README.md) · [十四条评判原则与辩证边界](docs/principles.zh.md) · [出图机制与复现指南](docs/reproduce.zh.md) · [20 模型全量数据与报告](results/v3-2026-12-08/README.zh.md)
 
-[最新计算复核报告（2026-12-08）](results/v3-verified-2026-12-08/README.zh.md)：已重算已有 v3 判断；新一轮模型评分受阻。[报告索引](results/README.md)。
+[最新 v4 十二点评测报告](results/v4-12pt/README.zh.md) · [v3 计算复核](results/v3-verified-2026-12-08/README.zh.md) · [报告索引](results/README.md)。下文保留 v3 的方法和历史结果。
 
 **Astra 升到 6.2，通用跑分从 57 涨到 62，同一道八行题却从 43.6 跌到 40.7。你会把下一个长任务交给哪一代？** [八行题能提前看见什么？从 Astra 的跃升与回落说起](docs/astra-forecast.zh.md)
 
