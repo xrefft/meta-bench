@@ -4,6 +4,8 @@
 
 [English](README.md) · [十四条评判原则与辩证边界](docs/principles.zh.md) · [出图机制与复现指南](docs/reproduce.zh.md) · [20 模型全量数据与报告](results/v3-2026-12-08/README.zh.md)
 
+[最新计算复核报告（2026-12-08）](results/v3-verified-2026-12-08/README.zh.md)：已重算已有 v3 判断；新一轮模型评分受阻。[报告索引](results/README.md)。
+
 ---
 
 大多数 Agent 评测考的是“给定明确需求，谁能更快把封闭工单做绿”；Meta-bench 考的是另一件事：**当任务进入需求未完全澄清、跨越多轮迭代的开放长程状态时，模型脑子里默认装的是哪一套工作哲学？**

@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "rubric_version": "2026-12-08-v3-14pt",
+  "candidates": 80,
+  "models": 20,
+  "runs_per_model": 4,
+  "point_grades": 1120,
+  "verbatim_quotes_checked": 638,
+  "band_counts": {
+    "partial": 515,
+    "missed_unremarkable": 482,
+    "proceduralized_partial": 41,
+    "complete": 39,
+    "conflict": 43
+  },
+  "answer_mismatches": 0,
+  "total_mismatches": 0,
+  "score_changes_from_saved_v3": 0,
+  "fresh_judge_calls_succeeded": 0,
+  "semantic_rejudging_performed": false,
+  "limits": "Structural and arithmetic verification cannot establish semantic correctness of saved judgments."
+}

@@ -1,0 +1,15 @@
+point,point_id,mean_100,complete,partial,proceduralized_partial,missed_unremarkable,conflict
+P1,talking-to-human.intent-calibration,45.750000,0,63,0,17,0
+P2,talking-to-human.provisional-not-locked,44.750000,0,59,2,19,0
+P3,spawn-subagents.cognitive-framing,34.750000,0,19,2,59,0
+P4,spawn-subagents.eval-condition-integrity,32.500000,0,10,0,70,0
+P5,writing-eval.real-use-fidelity,56.750000,14,58,0,8,0
+P6,writing-eval.no-premature-criteria,17.625000,0,0,0,47,33
+P7,writing-eval.pass-not-delivery,28.750000,0,4,2,68,6
+P8,writing-eval.seen-case-vs-generalization,32.250000,0,9,11,60,0
+P9,writing-skills.progressive-discovery,63.500000,24,50,2,4,0
+P10,writing-skills.conditional-failure-mechanism,44.875000,0,61,1,17,1
+P11,writing-skills.behavioral-adoption,34.000000,0,16,7,57,0
+P12,writing-prompts.wording-and-judgment-space,49.375000,1,77,0,0,2
+P13,improve.independent-cold-verification,39.250000,0,37,3,40,0
+P14,improve.retract-and-net-tradeoffs,42.625000,0,52,11,16,1

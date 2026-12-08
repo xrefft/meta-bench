@@ -4,6 +4,8 @@
 
 [中文版](README.zh.md) · [14 Principles & Dialectical Boundaries](docs/principles.md) · [Chart Engine & Reproduction Guide](docs/reproduce.md) · [20-Model Full Report & Data](results/v3-2026-12-08/README.md)
 
+[Latest score verification (2026-12-08)](results/v3-verified-2026-12-08/README.md): saved v3 judgments recalculated; fresh judging is blocked. [Report index](results/README.md).
+
 ---
 
 Most agent benchmarks measure how fast a model can turn a closed, well-specified ticket green. Meta-bench probes the complementary question: **when an agent enters an open-ended, multi-turn long-horizon task whose true requirements are still emerging, what default working philosophy governs its decisions?**
