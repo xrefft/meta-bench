@@ -1,35 +1,55 @@
-# Reproduction Guide (Local CLI & Braintrust Comparison)
+# Reproduction Guide, Chart Engine & Mandatory Report Standard
 
 [中文版](reproduce.zh.md) · [Back to README](../README.md)
 
-[`bench.py`](../bench.py) uses only the Python standard library. It sends the single candidate-visible prompt ([`prompt.txt`](../prompt.txt)) to a candidate command once, then passes the answer and hidden rubric ([`rubric.json`](../rubric.json), including `matching_policy`) to a separate judge command.
+Both [`bench.py`](../bench.py) and the chart generator [`charts.py`](../charts.py) follow a **stdlib-first, raw-math / 100-point-presentation** design: internal files store raw per-point scores, while every report and chart normalizes scores to **`0–100`** (neutral non-conflict baseline = **`30.0`**).
 
 ---
 
-## 1. Run Locally via CLI
+## 1. Mandatory Two-Chart Report Standard & Rendering Architecture (`charts.py` + `models.json`)
 
-From the repository root:
+### Why Every Report Must Include Both Comparison Charts
+
+Every multi-model Meta-bench report **must generate and embed both core comparison charts** (enforced automatically via `charts.py --verify-md`):
+
+1. **Capability Ladder Comparison Chart (`scores-en.png` / `scores-zh.png`)**:
+   - X-axis orders models from low to high along the external general capability ladder ([Artificial Analysis Intelligence Index](https://artificialanalysis.ai/models) at max effort), placing unindexed orchestrator endpoints to the right of a vertical divider; Y-axis shows individual run dots, 4-run mean bars, and the `30.0` neutral baseline.
+   - **What it tests:** Does climbing general coding/math/reasoning leaderboards automatically translate into sound long-horizon agent meta-cognition?
+2. **Release-Date Timeline Comparison Chart (`release-scores-en.png` / `release-scores-zh.png`)**:
+   - X-axis maps first-announced release dates proportionally to elapsed calendar days, connecting versions within each model lineage (`Astra`, `Sol`, `Terra`, `Luna`, `Gemini 3.x / 4`, `Claude 5.5`); cross-harness studies automatically stack into shared-timeline panels so harness effects remain transparent.
+   - **What it tests:** Within a given lab and lineage, are newer releases improving over time—or regressing on open-ended tasks due to aggressive closed-task convergence?
+
+*(Optional third diagnostic chart: `--heatmap` renders `point-heatmap-{en,zh}.png`, the 14-point latent capability and conflict matrix.)*
+
+### Two-Stage Chart Rendering Pipeline (No `matplotlib`, Zero CJK Font Breakage)
+
+- **Model Registry ([`models.json`](../models.json)):** Centralizes vendor, harness, lineage, AA Intelligence Index, and first-announced release date. Adding a new model requires only a JSON entry.
+- **Stage 1 — Pure-stdlib deterministic SVG layout:** `charts.py` reads raw `responses.jsonl` + `rubric.json`, computes 0–100 scores, resolves label collisions against both dots and trajectory segments, and emits clean CJK-safe vector SVGs using zero third-party packages.
+- **Stage 2 — `@2x` Retina PNG rasterization with automatic fallback:**
+  1. Uses **Playwright Headless Chromium** (`device_scale_factor=2`, awaiting `document.fonts.ready`) when installed;
+  2. Automatically falls back to local **Edge / Chrome headless CLI** (`--headless --force-device-scale-factor=2`) when Python `playwright` is absent; pass `--keep-svg` to retain vector `.svg` files as well.
 
 ~~~bash
-# 1. Print the only prompt visible to candidate models
+# Render both mandatory charts + heatmap and verify report Markdown embeds both
+python charts.py results/v3-2026-12-08/responses.jsonl \
+  --out-dir results/v3-2026-12-08 \
+  --heatmap \
+  --verify-md README.md README.zh.md results/v3-2026-12-08/README.md
+~~~
+
+---
+
+## 2. Run Locally via CLI (`bench.py`)
+
+~~~bash
 python bench.py prompt
-
-# 2. Run a candidate model command in an isolated fresh context
 python bench.py run answer.json -- YOUR_CANDIDATE_COMMAND
-
-# 3. (Optional) Export the blind judging packet
 python bench.py judge-packet answer.json --output judge_packet.json
-
-# 4. Score the answer with a judge command (verifies all point IDs + verbatim quotes)
 python bench.py grade answer.json grades.json -- YOUR_JUDGE_COMMAND
-
-# 5. Print the 100-point normalized score and per-point breakdown (JSON keeps raw scores)
 python bench.py report grades.json
 ~~~
 
-**Candidate isolation:** Run every candidate session in an **empty working directory with a fresh session**, passing only `prompt.txt` so the candidate cannot inspect `rubric.json` or past reports.
-
-After editing [`prompt.txt`](../prompt.txt), re-export the Braintrust dataset row:
+Re-export the Braintrust dataset after changing [`prompt.txt`](../prompt.txt):
 
 ~~~bash
 python bench.py braintrust-dataset --output integrations/braintrust/dataset.json
@@ -37,24 +57,14 @@ python bench.py braintrust-dataset --output integrations/braintrust/dataset.json
 
 ---
 
-## 2. Compare Models on Braintrust Playground (e.g., GPT-6.2 Astra vs. Claude Fable 5.2)
+## 3. Compare Models on Braintrust Playground
 
-[Braintrust Playgrounds](https://docs.braintrust.dev/evaluate/playgrounds) can run one prompt across multiple models and evaluate every response with the same hidden judge:
-
-1. **Import dataset:** Upload [`integrations/braintrust/dataset.json`](../integrations/braintrust/dataset.json) (1 row) and set each model task's user prompt to `{{input}}`.
-2. **Select candidate models:** Configure e.g. `gpt-6.2-astra` ([OpenAI docs](https://developers.openai.com/api/docs/models/gpt-6.2-astra)) and `claude-fable-5-2` ([Claude docs](https://platform.claude.com/docs/en/models/fable-5-2/overview)), recording reasoning effort (e.g., `medium`).
-3. **Push per-point scorers:** [`integrations/braintrust/scorers.py`](../integrations/braintrust/scorers.py) dynamically reads [`rubric.json`](../rubric.json) and registers one LLM judge per point (default judge `gpt-6.2-sol`; override via `META_BENCH_JUDGE_MODEL`):
+1. Upload [`integrations/braintrust/dataset.json`](../integrations/braintrust/dataset.json) and set task user prompt to `{{input}}`.
+2. Configure candidate models (e.g., `gpt-6.2-astra` and `claude-fable-5-2`) and record reasoning effort.
+3. Push the rubric-driven per-point judges ([`integrations/braintrust/scorers.py`](../integrations/braintrust/scorers.py), default judge `gpt-6.2-sol`, override via `META_BENCH_JUDGE_MODEL`):
 
    ~~~bash
    bt functions push integrations/braintrust/scorers.py
    ~~~
 
-4. **Normalize to 0–100:** Attach all scorers to each model task. Each scorer emits raw band values (`1 / 0.5 / 0.3 / 0.3 / 0`); averaging the per-point scores and multiplying by `100` (`raw_sum / num_points × 100`) yields the normalized 100-point score. Inspect raw answers and judge citations whenever two models are close.
-
-### Provider & Gateway Notes
-
-- Connect [OpenAI and Anthropic providers](https://docs.braintrust.dev/admin/ai-providers) directly in Braintrust, or route both through a single paid gateway:
-  - **[Vercel AI Gateway](https://vercel.com/docs/ai-gateway/sdks-and-apis):** Register an [OpenAI-compatible custom provider](https://docs.braintrust.dev/integrations/ai-providers/custom) with base URL `https://ai-gateway.vercel.sh/v1` and model IDs `openai/gpt-6.2-astra` and `anthropic/claude-fable-5.2` (set `META_BENCH_JUDGE_MODEL=openai/gpt-6.2-sol` if the judge also routes through the gateway).
-  - **[OpenRouter](https://openrouter.ai/models):** Alternative single-key paid gateway.
-- As of 2026-12-06, signup-only free tiers ([Vercel's \$5 free tier](https://vercel.com/ai-gateway/models?freeTier=true), [OpenRouter free models](https://openrouter.ai/pricing/)) do not cover these frontier models; eligible [ChatGPT Pro/Business](https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions) or [Claude Max/Ultra/Team](https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers) plans may offer provider API credits.
-- **Other platforms:** [Kaggle Community Benchmarks](https://www.kaggle.com/docs/benchmarks) currently omits OpenAI models; [Artificial Analysis Optima](https://artificialanalysis.ai/optima) documents binary per-criterion grading rather than this five-band scale.
+4. Average the 14 raw scorer outputs (`1 / 0.5 / 0.3 / 0.3 / 0`) and multiply by `100` for the 100-point report score, then run `charts.py` to generate both mandatory comparison charts.

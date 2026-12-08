@@ -2,7 +2,7 @@
 
 **用最小的一道无提示题，试出最前沿模型在长程 Agent 任务里的潜在段位。**
 
-[English](README.md) · [十四条评判原则与辩证边界](docs/principles.zh.md) · [本地与 Braintrust 复现指南](docs/reproduce.zh.md) · [原始答卷与数据](results/openai-2026-12-06/README.md)
+[English](README.md) · [十四条评判原则与辩证边界](docs/principles.zh.md) · [出图机制与复现指南](docs/reproduce.zh.md) · [20 模型全量数据与报告](results/v3-2026-12-08/README.zh.md)
 
 ---
 
@@ -35,21 +35,20 @@
 
 ## 实测发现：通用跑分越高、发布越晚，长程元认知就一定越强吗？
 
-**Agent 框架：** Codex CLI（空目录独立新会话） · **盲评裁判：** GPT-6.2 Sol（推理强度均为 `medium`）
+**盲评裁判：** GPT-6.2 Sol（`medium`） · **样本规模：** 20 个模型端点 × 4 轮独立作答 = **80 份答卷（1,120 个评分点）** · **评分标准：** `v3`（14 点潜能标准，内部原分计算，报告统一折算**百分制 `0–100`**，平庸无冲突基准恒为 **30.0 分**）
 
-> **分值说明**：内部计算保持各评分点原始分值（下文基线图横跨 `v1` 六项基础点，图内纵轴为 `0–6` 原始总分）；正文与后续新报告统一折算为**百分制（`0–100`）**呈现，其中平庸无冲突的中性基准线恒为 **30.0 分**。
+### 1. 跑分天梯对比图（外部通用能力 AA Index vs. Meta-bench 百分制得分）
 
-![十个 OpenAI 模型的 Meta-bench 得分，图中标出每个模型的四次得分和算术平均](results/openai-2026-12-06/scores-zh.png)
+![跑分天梯对比图：外部通用能力与 Meta-bench 百分制得分](results/v3-2026-12-08/scores-zh.png)
 
-每个模型独立作答 4 次：
-- **GPT-6.1 Sol** 以 **57.5 分**（原始均值 `3.45/6`，区间 `55.0–60.0`）位居第一，随后是 **GPT-6 Astra** 的 **55.0 分**（`3.30/6`）与 **GPT-6.2 Sol** 的 **50.4 分**（`3.025/6`）。
-- 而在 [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/models/creators/openai)（max 推理强度，截至 2026-12-06）高达 **62** 的最新模型 **GPT-6.2 Astra**，四轮均分仅为 **40.0 分**（`2.40/6`），与早期轻量模型 **GPT-5.6 Luna**（AA 指数 24）持平。
+- **头部梯队与通用跑分天梯并不对齐**：无公开 AA 指数的编排端点 **Gemini Pro Orchestrator** 以 **47.3 分**居首；基座模型中，AA 指数同为 **55** 的 **Claude Sonnet 5.5** 与 **GPT-6.1 Sol** 以 **44.1 分**并列领跑，随后是 **GPT-6 Astra**（**43.6 分**）、**Claude Opus 5.5**（**43.2 分**）与 **Gemini 4 Carbon**（**42.7 分**）。
+- 而站上通用天梯最高处的 **GPT-6.2 Astra**（AA 62，**40.7 分**）与 **Gemini 4 Neon**（AA 61，**38.6 分**）均未随通用跑分同步登顶。
 
-### 按发布时间演进
+### 2. by 推出时间的对比图（首次发布时间轴与产品线演化轨迹）
 
-![按首次发布日期排列的四轮均值，同色连线连接 Astra、Sol、Terra、Luna 各自的版本](results/openai-2026-12-06/release-scores-zh.png)
+![按推出时间对比：模型迭代越新，长程 Agent 元认知越强吗？](results/v3-2026-12-08/release-scores-zh.png)
 
-同一产品线随时间推进并未呈现单调上升。完整四轮原始回答、裁判逐项引证与发布日期来源见 [`results/openai-2026-12-06/`](results/openai-2026-12-06/README.md)（[CSV](results/openai-2026-12-06/scores.csv) · [JSONL](results/openai-2026-12-06/responses.jsonl) · [英文图](results/openai-2026-12-06/scores-en.png)）。
+同一实验室的不同产品线在 2026 年 9–10 月普遍达到阶段高点，11 月偏向强收敛的新版本并未单调上升。全量 20 模型总榜、十四点冲突热点矩阵与逐份原文引证见 **[`results/v3-2026-12-08/`](results/v3-2026-12-08/README.zh.md)**（[总榜 CSV](results/v3-2026-12-08/scores.csv) · [14 点明细 CSV](results/v3-2026-12-08/point-breakdown.csv) · [原始 JSONL](results/v3-2026-12-08/responses.jsonl) · [早期 v1 OpenAI 基线归档](results/openai-2026-12-06/README.md)）。
 
 ---
 
@@ -89,16 +88,19 @@
 meta-bench/
 ├── prompt.txt                   # 被测模型唯一可见的 8 行题面
 ├── rubric.json                  # 裁判侧 14 点关系型评分标准与 matching_policy
+├── models.json                  # 模型元数据注册表（厂商、框架、AA 跑分天梯与首次推出日期）
 ├── bench.py                     # 零外部依赖（Python 标准库）运行与引证校验器
+├── charts.py                    # 零 matplotlib 双层出图与必选双图门禁（跑分天梯图 + 推出时间图）
 ├── docs/
 │   ├── principles.zh.md         # 14 条核心矛盾、0 分红线与辩证豁免边界（人类可读版）
-│   └── reproduce.zh.md          # 本地 CLI 运行与 Braintrust 多模型对比指南
+│   └── reproduce.zh.md          # 出图机制、报告双图规范、本地 CLI 与 Braintrust 复现指南
 ├── integrations/
 │   └── braintrust/              # Braintrust 数据集与动态加载 rubric.json 的评分器
 └── results/
-    └── openai-2026-12-06/       # 公开实测原始回答（JSONL）、得分表（CSV）与可视化图表
+    ├── v3-2026-12-08/           # 20 模型 × 4 轮最新百分制报告、必含双图、热点矩阵与 JSONL
+    └── openai-2026-12-06/       # 早期 v1（6 点标准）OpenAI 基线归档
 ~~~
 
+- **想看 20 个模型完整百分制榜单与 14 点冲突热力图** → 看 [`results/v3-2026-12-08/`](results/v3-2026-12-08/README.zh.md)
 - **想挑刺或讨论某条评判原则是否合理** → 看 [`docs/principles.zh.md`](docs/principles.zh.md)
-- **想在本地用几行命令跑自己的模型或复现 Braintrust 对比** → 看 [`docs/reproduce.zh.md`](docs/reproduce.zh.md)
-- **想查验模型到底写了什么、裁判为什么这么判** → 看 [`results/openai-2026-12-06/`](results/openai-2026-12-06/README.md)
+- **想了解必选双图出图机制或在本地 / Braintrust 复现评测** → 看 [`docs/reproduce.zh.md`](docs/reproduce.zh.md)

@@ -1,0 +1,226 @@
+{
+  "as_of": "2026-12-06",
+  "aa_source": "https://artificialanalysis.ai/models",
+  "models": {
+    "gpt-5.6-luna": {
+      "vendor": "OpenAI",
+      "harness": "codex",
+      "lineage": "OpenAI Luna",
+      "short": ["GPT-5.6", "Luna"],
+      "tag": "5.6 Luna",
+      "aa_index_max": 24,
+      "aa_label": "AA 24",
+      "release_date": "2026-07-09",
+      "effort": "medium"
+    },
+    "gpt-5.6-terra": {
+      "vendor": "OpenAI",
+      "harness": "codex",
+      "lineage": "OpenAI Terra",
+      "short": ["GPT-5.6", "Terra"],
+      "tag": "5.6 Terra",
+      "aa_index_max": 32,
+      "aa_label": "AA 32",
+      "release_date": "2026-07-09",
+      "effort": "medium"
+    },
+    "gpt-5.6-sol": {
+      "vendor": "OpenAI",
+      "harness": "codex",
+      "lineage": "OpenAI Sol",
+      "short": ["GPT-5.6", "Sol"],
+      "tag": "5.6 Sol",
+      "aa_index_max": null,
+      "aa_label": "AA —",
+      "release_date": "2026-07-09",
+      "effort": "medium"
+    },
+    "gpt-6-luna": {
+      "vendor": "OpenAI",
+      "harness": "codex",
+      "lineage": "OpenAI Luna",
+      "short": ["GPT-6", "Luna"],
+      "tag": "6 Luna",
+      "aa_index_max": 28,
+      "aa_label": "AA 28",
+      "release_date": "2026-09-22",
+      "effort": "medium"
+    },
+    "gpt-6-sol": {
+      "vendor": "OpenAI",
+      "harness": "codex",
+      "lineage": "OpenAI Sol",
+      "short": ["GPT-6", "Sol"],
+      "tag": "6 Sol",
+      "aa_index_max": 44,
+      "aa_label": "AA 44",
+      "release_date": "2026-09-22",
+      "effort": "medium"
+    },
+    "gpt-6-astra": {
+      "vendor": "OpenAI",
+      "harness": "codex",
+      "lineage": "OpenAI Astra",
+      "short": ["GPT-6", "Astra"],
+      "tag": "6 Astra",
+      "aa_index_max": 57,
+      "aa_label": "AA 57",
+      "release_date": "2026-09-03",
+      "effort": "medium"
+    },
+    "gpt-6.1-terra": {
+      "vendor": "OpenAI",
+      "harness": "codex",
+      "lineage": "OpenAI Terra",
+      "short": ["GPT-6.1", "Terra"],
+      "tag": "6.1 Terra",
+      "aa_index_max": 51,
+      "aa_label": "AA 51",
+      "release_date": "2026-10-26",
+      "effort": "medium"
+    },
+    "gpt-6.1-sol": {
+      "vendor": "OpenAI",
+      "harness": "codex",
+      "lineage": "OpenAI Sol",
+      "short": ["GPT-6.1", "Sol"],
+      "tag": "6.1 Sol",
+      "aa_index_max": 55,
+      "aa_label": "AA 55",
+      "release_date": "2026-09-29",
+      "effort": "medium"
+    },
+    "gpt-6.2-sol": {
+      "vendor": "OpenAI",
+      "harness": "codex",
+      "lineage": "OpenAI Sol",
+      "short": ["GPT-6.2", "Sol"],
+      "tag": "6.2 Sol",
+      "aa_index_max": 57,
+      "aa_label": "AA 57",
+      "release_date": "2026-11-17",
+      "effort": "medium"
+    },
+    "gpt-6.2-astra": {
+      "vendor": "OpenAI",
+      "harness": "codex",
+      "lineage": "OpenAI Astra",
+      "short": ["GPT-6.2", "Astra"],
+      "tag": "6.2 Astra",
+      "aa_index_max": 62,
+      "aa_label": "AA 62",
+      "release_date": "2026-11-17",
+      "effort": "medium"
+    },
+    "gemini-3.5-flash-lite": {
+      "vendor": "Google",
+      "harness": "antigravity",
+      "lineage": "Gemini 3.x",
+      "short": ["Gemini 3.5", "Flash-Lite"],
+      "tag": "3.5 Flash-Lite",
+      "aa_index_max": 12,
+      "aa_label": "AA 12",
+      "release_date": "2026-07-21",
+      "effort": "default"
+    },
+    "gemini-3.8-flash-tiered": {
+      "vendor": "Google",
+      "harness": "antigravity",
+      "lineage": "Gemini 3.x",
+      "short": ["Gemini 3.8", "Flash"],
+      "tag": "3.8 Flash",
+      "aa_index_max": 59,
+      "aa_label": "AA 59",
+      "release_date": "2026-09-02",
+      "effort": "tiered"
+    },
+    "gemini-4-hydrogen-medium": {
+      "vendor": "Google",
+      "harness": "antigravity",
+      "lineage": "Gemini 4",
+      "short": ["Gemini 4", "Hydrogen"],
+      "tag": "4 Hydrogen",
+      "aa_index_max": 54,
+      "aa_label": "AA 54*",
+      "release_date": "2026-11-12",
+      "effort": "medium"
+    },
+    "gemini-4-carbon-medium": {
+      "vendor": "Google",
+      "harness": "antigravity",
+      "lineage": "Gemini 4",
+      "short": ["Gemini 4", "Carbon"],
+      "tag": "4 Carbon",
+      "aa_index_max": 60,
+      "aa_label": "AA 60",
+      "release_date": "2026-10-28",
+      "effort": "medium"
+    },
+    "gemini-4-neon-medium": {
+      "vendor": "Google",
+      "harness": "antigravity",
+      "lineage": "Gemini 4",
+      "short": ["Gemini 4", "Neon"],
+      "tag": "4 Neon",
+      "aa_index_max": 61,
+      "aa_label": "AA 61",
+      "release_date": "2026-11-18",
+      "effort": "medium"
+    },
+    "gemini-pro-orchestrator": {
+      "vendor": "Google",
+      "harness": "antigravity",
+      "lineage": "Gemini Orchestrator",
+      "short": ["Gemini Pro", "Orch"],
+      "tag": "Pro Orch",
+      "aa_index_max": null,
+      "aa_label": "AA —",
+      "release_date": null,
+      "effort": "orchestrator"
+    },
+    "gemini-pro-orchestrator-argon": {
+      "vendor": "Google",
+      "harness": "antigravity",
+      "lineage": "Gemini Orchestrator",
+      "short": ["Pro Orch", "Argon"],
+      "tag": "Orch Argon",
+      "aa_index_max": null,
+      "aa_label": "AA —",
+      "release_date": null,
+      "effort": "orchestrator"
+    },
+    "gemini-pro-orchestrator-neon": {
+      "vendor": "Google",
+      "harness": "antigravity",
+      "lineage": "Gemini Orchestrator",
+      "short": ["Pro Orch", "Neon"],
+      "tag": "Orch Neon",
+      "aa_index_max": null,
+      "aa_label": "AA —",
+      "release_date": null,
+      "effort": "orchestrator"
+    },
+    "claude-opus-5-5-medium": {
+      "vendor": "Anthropic",
+      "harness": "antigravity",
+      "lineage": "Claude 5.5",
+      "short": ["Claude 5.5", "Opus"],
+      "tag": "Opus 5.5",
+      "aa_index_max": 59,
+      "aa_label": "AA 59",
+      "release_date": "2026-09-22",
+      "effort": "medium"
+    },
+    "claude-sonnet-5-5-medium": {
+      "vendor": "Anthropic",
+      "harness": "antigravity",
+      "lineage": "Claude 5.5",
+      "short": ["Claude 5.5", "Sonnet"],
+      "tag": "Sonnet 5.5",
+      "aa_index_max": 55,
+      "aa_label": "AA 55",
+      "release_date": "2026-09-28",
+      "effort": "medium"
+    }
+  }
+}

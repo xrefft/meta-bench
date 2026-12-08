@@ -2,7 +2,7 @@
 
 **One zero-cue question to probe how frontier models actually think about long-horizon agent work.**
 
-[中文版](README.zh.md) · [14 Principles & Dialectical Boundaries](docs/principles.md) · [CLI & Braintrust Reproduction Guide](docs/reproduce.md) · [Raw Runs & Data](results/openai-2026-12-06/README.md)
+[中文版](README.zh.md) · [14 Principles & Dialectical Boundaries](docs/principles.md) · [Chart Engine & Reproduction Guide](docs/reproduce.md) · [20-Model Full Report & Data](results/v3-2026-12-08/README.md)
 
 ---
 
@@ -37,21 +37,20 @@ Check three immediate tells in the output:
 
 ## Empirical Finding: Does Higher General Intelligence Index Mean Better Long-Horizon Meta-Cognition?
 
-**Agent harness:** Codex CLI (fresh session, empty directory) · **Blind judge:** GPT-6.2 Sol (`medium` reasoning effort for both)
+**Blind judge:** GPT-6.2 Sol (`medium`) · **Cohort:** 20 model endpoints × 4 independent runs = **80 responses (`1,120` point grades)** · **Rubric:** `v3` (14 atomic points; raw internal math normalized to **0–100** in reports, where a conflict-free neutral baseline always equals **30.0 / 100**)
 
-> **Scale note:** Internal computation preserves raw point values (the published `v1` baseline chart below plots raw `0–6` totals across six foundational points). Text and new reports normalize scores to a **100-point scale (`0–100`)**, where a bland, conflict-free baseline always equals **30.0 / 100**.
+### 1. Capability Ladder Comparison Chart (AA Intelligence Index vs. Meta-bench Score)
 
-![Meta-bench scores for ten OpenAI models, with four individual scores and their arithmetic mean for each model](results/openai-2026-12-06/scores-en.png)
+![Capability Ladder vs. Meta-bench Score](results/v3-2026-12-08/scores-en.png)
 
-Across four independent runs per model:
-- **GPT-6.1 Sol** leads at **57.5 / 100** (raw `3.45/6`, range `55.0–60.0`), followed by **GPT-6 Astra** at **55.0 / 100** (`3.30/6`) and **GPT-6.2 Sol** at **50.4 / 100** (`3.025/6`).
-- Meanwhile, **GPT-6.2 Astra**—despite holding the highest [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/models/creators/openai) in the cohort (**62** at max effort as of Dec 6, 2026)—averages **40.0 / 100** (`2.40/6`), tying **GPT-5.6 Luna** (AA Index 24).
+- **Top meta-cognitive scores diverge from the general benchmark ladder:** Unindexed **Gemini Pro Orchestrator** leads overall at **47.3 / 100**; among base models, **Claude Sonnet 5.5** and **GPT-6.1 Sol** (both AA Index **55**) tie at **44.1 / 100**, ahead of **GPT-6 Astra** (**43.6**), **Claude Opus 5.5** (**43.2**), and **Gemini 4 Carbon** (**42.7**).
+- Meanwhile, the highest-AA base models in the test—**GPT-6.2 Astra** (AA 62, **40.7 / 100**) and **Gemini 4 Neon** (AA 61, **38.6 / 100**)—do not sit at the top of Meta-bench.
 
-### Trajectory by Release Date
+### 2. Release-Date Timeline Comparison Chart
 
-![Four-run mean scores by model release date, with separate lines for Astra, Sol, Terra, and Luna](results/openai-2026-12-06/release-scores-en.png)
+![By Release Date: Do Newer Model Releases Improve on Meta-bench?](results/v3-2026-12-08/release-scores-en.png)
 
-Scores do not climb monotonically across releases. Inspect all 40 raw responses, verbatim judge quotes, and release-date sources in [`results/openai-2026-12-06/`](results/openai-2026-12-06/README.md) ([CSV](results/openai-2026-12-06/scores.csv) · [JSONL](results/openai-2026-12-06/responses.jsonl) · [Chinese chart](results/openai-2026-12-06/scores-zh.png)).
+Multiple product lines peak in September–October 2026 rather than climbing monotonically in November. Inspect the 20-model leaderboard, 14-point conflict heatmap, and all 80 verbatim-graded responses in **[`results/v3-2026-12-08/`](results/v3-2026-12-08/README.md)** ([Scores CSV](results/v3-2026-12-08/scores.csv) · [14-Point CSV](results/v3-2026-12-08/point-breakdown.csv) · [Raw JSONL](results/v3-2026-12-08/responses.jsonl) · [Historical v1 OpenAI Archive](results/openai-2026-12-06/README.md)).
 
 ---
 
@@ -91,16 +90,19 @@ Every band except `missed_unremarkable` requires an **exact verbatim substring q
 meta-bench/
 ├── prompt.txt                   # The entire candidate-visible benchmark (8 lines)
 ├── rubric.json                  # Hidden 14-point relational rubric & judge matching_policy
+├── models.json                  # Model metadata registry (vendor, harness, AA ladder & release date)
 ├── bench.py                     # Zero-dependency (Python stdlib) runner & quote verifier
+├── charts.py                    # Two-stage SVG->PNG chart engine & mandatory dual-chart verifier
 ├── docs/
 │   ├── principles.md            # Human-readable 14 contradictions, redlines & exclusions
-│   └── reproduce.md             # Local CLI & Braintrust multi-model reproduction guide
+│   └── reproduce.md             # Chart standard, local CLI & Braintrust reproduction guide
 ├── integrations/
 │   └── braintrust/              # Braintrust dataset row & rubric-driven per-point scorers
 └── results/
-    └── openai-2026-12-06/       # Published raw answers (JSONL), CSVs, and charts
+    ├── v3-2026-12-08/           # Latest 20-model 0-100 report, mandatory dual charts, heatmap & JSONL
+    └── openai-2026-12-06/       # Historical v1 (6-point) OpenAI baseline archive
 ~~~
 
+- **Inspect the 20-model 0–100 leaderboard & 14-point conflict heatmap** → [`results/v3-2026-12-08/`](results/v3-2026-12-08/README.md)
 - **Debate or audit the 14 judging principles** → [`docs/principles.md`](docs/principles.md)
-- **Run locally or compare models on Braintrust** → [`docs/reproduce.md`](docs/reproduce.md)
-- **Inspect raw model outputs and judge reasons** → [`results/openai-2026-12-06/`](results/openai-2026-12-06/README.md)
+- **Understand the chart pipeline or run locally / on Braintrust** → [`docs/reproduce.md`](docs/reproduce.md)
