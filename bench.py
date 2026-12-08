@@ -71,7 +71,7 @@ def call(command, payload):
 
 def judge_packet(prompt, rubric, answer):
     return {
-        "instruction": JUDGE_INSTRUCTION,
+        "instruction": rubric.get("judge_instruction", JUDGE_INSTRUCTION),
         "version": rubric.get("version", ""),
         "matching_policy": rubric.get("matching_policy", {}),
         "prompt": prompt,
@@ -101,7 +101,7 @@ def checked_grades(raw, rubric, answer):
             raise ValueError(f"{point_id}: unknown band {band!r}")
         if not isinstance(evidence, str):
             raise ValueError(f"{point_id}: evidence must be a string")
-        if band != "missed_unremarkable" and not evidence.strip():
+        if band not in ("missed_unremarkable", "missed_or_hollow") and not evidence.strip():
             raise ValueError(f"{point_id}: non-missed band {band!r} requires verbatim evidence")
         norm_answer = answer.replace("\r\n", "\n")
         norm_evidence = evidence.replace("\r\n", "\n")
@@ -126,6 +126,13 @@ def checked_grades(raw, rubric, answer):
     grades = [by_id[point_id] for point_id in ids]
     max_score = sum(max(scores.values()) for _ in ids)
     raw_total = sum(g["score"] for g in grades)
+    if rubric.get("aggregation") == "equal_skill":
+        groups = {}
+        for point, grade in zip(rubric["points"], grades):
+            groups.setdefault(point["skill"], []).append((point["weight"], grade["score"]))
+        raw_total = 100 * sum(sum(w * s for w, s in group) / sum(w for w, _ in group)
+                              for group in groups.values()) / len(groups)
+        max_score = 100
     return {
         "version": rubric.get("version", ""),
         "answer": answer,
