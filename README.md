@@ -1,8 +1,8 @@
 # Meta-bench
 
-**Use as little text as possible to reveal which principles a model volunteers for long-running work.**
+**Use a minimal prompt to probe how far frontier models could go on long-running agent tasks.**
 
-Meta-bench gives each model an eight-line prompt and asks it to write its own rules for long-running work. The prompt gives no clues about the scoring criteria. Readers can see what the model brings up on its own: when to check its understanding with the user, how much judgment to leave to a collaborator, and what counts as finishing the job.
+Eight lines, with no clues to the scoring criteria. Examine whether a model’s default approach to work could sustain long-term collaboration.
 
 [中文版](README.zh.md) · [14 Principles & Dialectical Boundaries](docs/principles.md) · [Chart Engine & Reproduction Guide](docs/reproduce.md) · [20-Model Full Report & Data](results/v3-2026-12-08/README.md)
 
