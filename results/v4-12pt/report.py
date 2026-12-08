@@ -26,7 +26,7 @@ for row in graded:
     assert answers[key(row)]==row["answer"] and row["run_identity_sha256"]==state["run_identity_sha256"]
     result=bench.checked_grades(row,rubric,row["answer"])
     groups[key(row)[:2]].append(result["total"])
-lines=["# MetaBench v4 十二点评测报告","",f"冻结答卷 {len(answers)} 份，来自 20 个端点，每端点 4 轮。已完成新判定 {len(graded)}/80 份，共 {12*len(graded)}/960 项。","",
+lines=["# MetaBench v4 十二点评测报告","","**核查发现判分边界实施缺陷及高分不一致，以下保留原始裁判结果，模型顺序待修正判分验证。** [三模型评分与 harness 核查](audit.zh.md)","",f"冻结答卷 {len(answers)} 份，来自 20 个端点，每端点 4 轮。已完成新判定 {len(graded)}/80 份，共 {12*len(graded)}/960 项。","",
 "评分原则："+rubric["principle"],"",
 "档位为 0 / 10 / 35 / 70 / 100。明确冲突为 0，未涉及或空话为 10。六个技能各占六分之一，技能内按 S 级 1.5、A 级 1.0 加权。裁判为 GPT-6.2 Sol（medium）。",""]
 if len(graded)==80:

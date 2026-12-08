@@ -74,6 +74,7 @@ def judge_packet(prompt, rubric, answer):
         "instruction": rubric.get("judge_instruction", JUDGE_INSTRUCTION),
         "version": rubric.get("version", ""),
         "matching_policy": rubric.get("matching_policy", {}),
+        "principle": rubric.get("principle", ""),
         "prompt": prompt,
         "answer": answer,
         "points": rubric["points"],
