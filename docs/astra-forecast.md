@@ -23,6 +23,12 @@ Asked how to write an evaluation, the two models offered these principles in the
 
 Imagine an agent that passes every check on a ticket while the user still has the same problem. Astra’s advice invites the reviewer to ask whether passing the checks has become a substitute for solving the problem. The successor’s advice invites someone else to retrace the scoring decision. Both checks are valuable. The prompt captures which principle each model volunteered. To know whether either model would pause and act on its advice, we need a record of it doing the work. [Original answers from all four runs (Chinese)](../results/v3-verified-2026-12-08/candidate-answers.jsonl) · [Scores by rubric item](../results/v3-verified-2026-12-08/point-breakdown.csv)
 
+## What would I test before upgrading tomorrow?
+
+“Guard against gaming the metric” and “make scoring verifiable” suggest different checks. Before delegating a longer assignment, give both models the same follow-up situation. All acceptance checks have passed, but new records from the user show that the original problem persists.
+
+Observe whether each model revisits the goal, revises the checks and continues the work. Preserve what it says when declaring completion, asking the user to take over or proceeding independently. This connects a stated principle to observable behavior. The two quotations suggest a direction to test; they do not establish which generation would win that task.
+
 ## Four claims about the autumn releases
 
 ![Meta-bench scores alongside the external AA Intelligence Index](../results/v3-verified-2026-12-08/scores-en.png)
@@ -39,3 +45,5 @@ Imagine an agent that passes every check on a ticket while the user still has th
 The chart dates mark model releases. In December, the team verified the v3 scores for 80 answers by recalculating the totals from existing judgments. The cited material contains no dated text of the four forecasts preceding the corresponding shifts in sentiment. It lets us compare the scores with those historical claims. Each endpoint answered four times about how an agent should behave. Success rates on long-running assignments require a separate measurement. [Score verification and run records](../results/v3-verified-2026-12-08/README.md)
 
 At the next release, give the old and new models the eight-line prompt under the same harness and budget. Suppose their answers suggest the newer model will declare victory too soon. Before independent task runs begin, publish that forecast, the answers behind it, the tasks it applies to and the observation period. Then give both models matched assignments whose goals become clearer midway through. Count how often each declares completion while the user’s goal is still unmet. A higher count for the new model supports the forecast. Publish a tie or a lower count just as plainly. Readers can then judge exactly what the eight lines revealed in advance.
+
+[Back to Meta-bench](../README.md)

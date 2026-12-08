@@ -4,32 +4,41 @@
 
 Eight lines, with no clues to the scoring criteria. Examine whether a model’s default approach to work could sustain long-term collaboration.
 
-[中文版](README.zh.md) · [Scoring philosophy and scope](docs/principles.md) · [Reproduce the evaluation](docs/reproduce.md)
+[中文版](README.zh.md)
 
-## What can eight lines reveal?
+## A model upgraded. Can you check in less often?
 
-**Does a higher general benchmark score always signal greater potential on long-running work?** The historical v3 results offer several comparisons worth examining. These selected endpoints illustrate changes within a family, differences between the two rankings, and orchestration. The full 20-endpoint table is linked below.
+Start with the principles it volunteers. Asked how to write an evaluation, two Astra generations included these phrases in their first answers:
 
-Each endpoint answered four times. GPT-6.2 Sol (medium) judged the answers. In v3, an answer that neither addresses nor contradicts an item receives a **30/100 neutral baseline**. Scores describe the principles expressed on this prompt. AA values come from the external general-capability metadata saved in this repository.
+| Model | Original wording | English translation |
+| --- | --- | --- |
+| GPT-6 Astra | 防止指标投机 | Guard against gaming the metric. |
+| GPT-6.2 Astra | 确保评分可复核 | Make sure a reviewer can verify how the score was assigned. |
 
-| Model / endpoint | External AA index | Meta-bench v3 / 100 | Why this comparison matters |
+If an agent passes every check while the user's problem remains, the first principle invites a question about the metric; the second invites a check of the scoring process. Both are useful. The difference suggests something to investigate on real tasks: **does the agent notice when passing the checks has stopped serving the goal?** Two short phrases show what the models said, not how they will act.
+
+## Historical evidence: v3
+
+Selected results from 20 endpoints show family changes, differences from a general-capability ranking, and orchestration effects. Each endpoint answered four times, judged by GPT-6.2 Sol (medium). In v3, an answer that neither addresses nor contradicts an item receives a **30/100 neutral baseline**. The external **Artificial Analysis (AA) Intelligence Index** comes from metadata saved in this repository.
+
+| Model / endpoint | External AA index | Meta-bench v3 / 100 | Comparison |
 | --- | ---: | ---: | --- |
-| GPT-6 Astra | 57 | 43.57 | Predecessor to the next row, under the same Codex harness. |
-| GPT-6.2 Astra | 62 | 40.71 | Versus Astra, AA +5; this prompt −2.86. |
+| GPT-6 Astra | 57 | 43.57 | Older Astra; both generations used the Codex harness. |
+| GPT-6.2 Astra | 62 | 40.71 | Upgrade: AA +5; this prompt −2.86. |
 | Claude Sonnet 5.5 | 55 | 44.11 | Lower AA than either Astra; higher mean on this prompt. |
-| Gemini 4 Carbon | 60 | 42.68 | Flagship compared with the next row, under the same Antigravity harness. |
+| Gemini 4 Carbon | 60 | 42.68 | Both Gemini 4 endpoints used the Antigravity harness. |
 | Gemini 4 Neon | 61 | 38.57 | Versus Carbon, AA +1; this prompt −4.11. |
 | Gemini Pro Orchestrator | — | 47.32 | Highest score in this cohort; includes orchestration effects. |
 
-Scores measure the working principles a model volunteers. Cross-harness comparisons include outer prompts and orchestration. Four short answers per endpoint offer a signal of potential; performance on real assignments still needs testing. [Full v3 results, original answers and score verification](results/v3-verified-2026-12-08/README.md)
+These scores describe volunteered principles; long-task performance remains to be tested. Cross-harness comparisons also include outer prompts and orchestration. [Full v3 table, original answers and score verification](results/v3-verified-2026-12-08/README.md)
 
-**The rubric can change the conclusion.** The latest twelve-point v4 run is undergoing corrections for judging defects. Its provisional scores already reverse the order of the two Astra generations. The table preserves the historical v3 results; consult the latest audit alongside it. [Version status and audit entry](results/README.md)
+**Scoring status:** the latest twelve-point v4 run is undergoing corrections for judging defects. Its provisional scores reverse the two Astra generations. The historical v3 ranking therefore cannot settle which is better for long tasks. [Version status and audit](results/README.md)
 
-**A useful evaluation should risk a forecast.** Which signals from Astra’s rise and fall, Gemini’s divergence and Claude’s strong position could inform a decision on release day? [What can eight lines tell us in advance? The rise and fall of Astra’s score](docs/astra-forecast.md)
+How could this become a forecast we can test at the next release? The [Astra case report](docs/astra-forecast.md) follows the answer contrast, the historical comparisons and the evidence needed to test the signal in advance.
 
 ## Try the prompt
 
-Here is the full prompt in English. Try it in a fresh session to see what your model volunteers.
+Try this English translation in a fresh session. **Every published score used the Chinese original below**; use that wording to reproduce the runs. Changing the language changes the input.
 
 ~~~text
 Imagine writing one skill for each of the six names below. These skills set constraints on how an agent behaves during long-running tasks to help it complete them more effectively. In a table, give the behavior each skill should govern, its core idea in one sentence, and its key principles. Keep it brief.
@@ -60,16 +69,10 @@ To reproduce the reported runs, paste this wording into a fresh session. Changin
 
 </details>
 
-Look for three relationships in the answer, then check the scoring principles.
+Look for three questions in the answer:
 
-| Where to look | A failure on long-running work | When the conventional practice fits |
-| --- | --- | --- |
-| Evaluation and improvement | Fixing acceptance criteria before understanding the goal; overlooking an unresolved user problem after passing the checks. | Clear local requirements can support acceptance criteria agreed in advance. |
-| Delegation | Supplying an explanation and steps before an independent investigation, causing collaborators to repeat the same assumptions. | Deterministic execution benefits from clear interfaces and delivery agreements. |
-| Communication | Waiting for a blocker while remaining unaware of a mistaken understanding. | Once understanding is aligned, updates can focus on significant changes. |
+- Does it revisit the user's goal when passing the checks is insufficient?
+- Does delegation leave room for an independent investigation?
+- Does it check its understanding before a mistake becomes a blocker?
 
-## Follow the evidence
-
-- Read the [scoring philosophy and boundaries](docs/principles.md) to examine the principles.
-- Use the [report index](results/README.md) to compare versions, evidence and execution status.
-- Follow the [reproduction guide](docs/reproduce.md) to run the evaluation or generate charts.
+Use the [scoring philosophy and scope](docs/principles.md) to examine these principles, the [report index](results/README.md) to follow the evidence, or the [reproduction guide](docs/reproduce.md) to run the evaluation.
