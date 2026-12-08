@@ -1,6 +1,8 @@
 # Meta-bench
 
-**One zero-cue question to probe how frontier models actually think about long-horizon agent work.**
+**On a long assignment, the goal can come into focus just as the original plan stops working. What principles will guide an agent’s next move?**
+
+Meta-bench gives each model an eight-line prompt and asks it to write its own rules for long-running work. The prompt gives no clues about the scoring criteria. Readers can see what the model brings up on its own: when to check its understanding with the user, how much judgment to leave to a collaborator, and what counts as finishing the job.
 
 [中文版](README.zh.md) · [14 Principles & Dialectical Boundaries](docs/principles.md) · [Chart Engine & Reproduction Guide](docs/reproduce.md) · [20-Model Full Report & Data](results/v3-2026-12-08/README.md)
 
