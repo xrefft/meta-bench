@@ -1,0 +1,10 @@
+{
+  "rubric_version": "2026-12-08-v3-14pt",
+  "run_identity_sha256": "fafee556c045a137f97c8cc77eb2e8e8d58b30589a79dcdaf8bed259646b82a4",
+  "judge": "gpt-6.2-sol",
+  "effort": "medium",
+  "candidates": 80,
+  "status": "blocked_outer_execution_policy",
+  "updated_at_utc": "2026-12-08T19:48:09.130219+00:00",
+  "detail": "This process inherits an offline task sandbox. A model judge requires host-authorized state writes and network access. No privilege escalation or policy override was attempted."
+}
