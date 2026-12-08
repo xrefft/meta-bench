@@ -2,7 +2,7 @@
 
 **Use a minimal prompt to probe how far frontier models could go on long-running agent tasks.**
 
-Eight lines, with no clues to the scoring criteria. Examine whether a model’s default approach to work could sustain long-term collaboration.
+Eight lines, with no clues to the scoring criteria. See which principles a model volunteers and which relationships essential to long-running collaboration it leaves out.
 
 [中文版](README.zh.md)
 
