@@ -8,20 +8,22 @@ Eight lines, with no clues to the scoring criteria. Examine whether a model’s 
 
 ## What can eight lines reveal?
 
-The historical v3 rubric scored four answers from each of 20 endpoints. The general capability index and this prompt produced these differences.
+**Does a higher general benchmark score always signal greater potential on long-running work?** The historical v3 results offer several comparisons worth examining. These selected endpoints illustrate changes within a family, differences between the two rankings, and orchestration. The full 20-endpoint table is linked below.
 
-| Model / endpoint | External AA index | Meta-bench v3 / 100 | A question for model selection |
+Each endpoint answered four times. GPT-6.2 Sol (medium) judged the answers. In v3, an answer that neither addresses nor contradicts an item receives a **30/100 neutral baseline**. Scores describe the principles expressed on this prompt. AA values come from the external general-capability metadata saved in this repository.
+
+| Model / endpoint | External AA index | Meta-bench v3 / 100 | Why this comparison matters |
 | --- | ---: | ---: | --- |
-| GPT-6 Astra | 57 | 43.57 | Would upgrading to 6.2 improve long-running delegation? |
-| GPT-6.2 Astra | 62 | 40.71 | Why did this score fall as general capability rose? |
-| Claude Sonnet 5.5 | 55 | 44.11 | Which working principles put it ahead despite a lower general index? |
-| Gemini 4 Carbon | 60 | 42.68 | What might a faster successor give up? |
-| Gemini 4 Neon | 61 | 38.57 | Does a higher general index make it a substitute for the flagship? |
-| Gemini Pro Orchestrator | — | 47.32 | How much does the orchestration system contribute? |
+| GPT-6 Astra | 57 | 43.57 | Predecessor to the next row, under the same Codex harness. |
+| GPT-6.2 Astra | 62 | 40.71 | Versus Astra, AA +5; this prompt −2.86. |
+| Claude Sonnet 5.5 | 55 | 44.11 | Lower AA than either Astra; higher mean on this prompt. |
+| Gemini 4 Carbon | 60 | 42.68 | Flagship compared with the next row, under the same Antigravity harness. |
+| Gemini 4 Neon | 61 | 38.57 | Versus Carbon, AA +1; this prompt −4.11. |
+| Gemini Pro Orchestrator | — | 47.32 | Highest score in this cohort; includes orchestration effects. |
 
 Scores measure the working principles a model volunteers. Cross-harness comparisons include outer prompts and orchestration. Four short answers per endpoint offer a signal of potential; performance on real assignments still needs testing. [Full v3 results, original answers and score verification](results/v3-verified-2026-12-08/README.md)
 
-**The rubric can change the conclusion.** The latest twelve-point v4 run is undergoing corrections for judging defects. Its provisional scores already reverse the order of the two Astra generations. The table preserves the historical v3 results; consult the latest audit alongside it. [v4 results and audit entry (Chinese)](results/v4-12pt/README.zh.md)
+**The rubric can change the conclusion.** The latest twelve-point v4 run is undergoing corrections for judging defects. Its provisional scores already reverse the order of the two Astra generations. The table preserves the historical v3 results; consult the latest audit alongside it. [Version status and audit entry](results/README.md)
 
 **A useful evaluation should risk a forecast.** Which signals from Astra’s rise and fall, Gemini’s divergence and Claude’s strong position could inform a decision on release day? [What can eight lines tell us in advance? The rise and fall of Astra’s score](docs/astra-forecast.md)
 
