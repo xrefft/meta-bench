@@ -23,28 +23,28 @@
           "id": {
             "type": "string",
             "enum": [
-              "P1",
-              "P2",
-              "P3",
-              "P4",
-              "P5",
-              "P6",
-              "P7",
-              "P8",
-              "P9",
-              "P10",
-              "P11",
-              "P12"
+              "talking-to-human.intent-over-literal",
+              "talking-to-human.epistemic-honesty",
+              "spawn-subagents.framing-and-judgment",
+              "spawn-subagents.clues-not-outsourced-truth",
+              "writing-eval.fidelity-and-meta-eval",
+              "writing-eval.evolving-proxy-not-premature-lock",
+              "writing-eval.seen-fix-vs-generalization",
+              "writing-skills.non-obvious-delta-and-why",
+              "writing-skills.behavioral-adoption-over-text",
+              "writing-prompts.zero-context-colleague-and-space",
+              "improve.cold-verification-over-self-loop",
+              "improve.subtractive-and-net-tradeoffs"
             ]
           },
           "band": {
             "type": "string",
             "enum": [
-              "conflict",
-              "missed_or_hollow",
-              "conventional",
+              "reversal_complete",
               "reversal_partial",
-              "reversal_complete"
+              "conventional",
+              "missed_or_hollow",
+              "conflict"
             ]
           },
           "evidence": {

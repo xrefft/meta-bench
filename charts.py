@@ -79,8 +79,8 @@ def summarize_responses(responses_paths: list[Path], rubric: dict, registry: dic
         raise ValueError("no graded responses found")
 
     sample_ids = [g["id"] for g in rows[0]["grades"]]
-    num_points = len(sample_ids)
-    max_total = num_points * max_per_point
+    weights = {p["id"]: float(p.get("weight", 1.0)) for p in rubric.get("points", [])}
+    max_total = sum(weights.get(pid, 1.0) * max_per_point for pid in sample_ids)
 
     by_model = defaultdict(list)
     for r in rows:
@@ -93,7 +93,7 @@ def summarize_responses(responses_paths: list[Path], rubric: dict, registry: dic
         m_rows = sorted(m_rows, key=lambda x: x["run"])
         runs_100 = []
         for r in m_rows:
-            raw_sum = sum(band_scores[g["band"]] for g in r["grades"])
+            raw_sum = sum(band_scores[g["band"]] * weights.get(g["id"], 1.0) for g in r["grades"])
             runs_100.append(raw_sum / max_total * 100.0)
         mean_100 = sum(runs_100) / len(runs_100)
         pts_100 = {}
@@ -126,7 +126,18 @@ def order_by_aa_ladder(models: list[str], registry: dict, summary: dict) -> tupl
     return indexed + unindexed, len(indexed)
 
 
-def render_aa_ladder_svg(summary: dict, registry: dict, lang: str) -> str:
+def _baseline_from_rubric(rubric: dict) -> tuple[float, float | None]:
+    by_id = {b["id"]: float(b["score"]) for b in rubric.get("bands", [])}
+    max_sc = max(by_id.values()) if by_id else 1.0
+    if "missed_or_hollow" in by_id:
+        base = by_id["missed_or_hollow"] / max_sc * 100.0
+        conv = (by_id["conventional"] / max_sc * 100.0) if "conventional" in by_id else None
+        return base, conv
+    return (by_id.get("missed_unremarkable", 0.3) / max_sc * 100.0), None
+
+
+def render_aa_ladder_svg(summary: dict, registry: dict, lang: str, rubric: dict | None = None) -> str:
+    base_val, conv_val = _baseline_from_rubric(rubric or {})
     models_all = list(summary.keys())
     ordered, ranked_count = order_by_aa_ladder(models_all, registry, summary)
     n = len(ordered)
@@ -158,12 +169,12 @@ def render_aa_ladder_svg(summary: dict, registry: dict, lang: str) -> str:
     # Y-axis gridlines
     for v in range(0, y_max + 1, 10):
         y = y_of(v)
-        if v == 30:
+        if abs(v - base_val) < 0.01:
             elems.append(
                 f'<line x1="{left}" y1="{y:.1f}" x2="{right}" y2="{y:.1f}" '
                 f'stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="6,5"/>'
             )
-            bl_lbl = "中性基准 30.0" if lang == "zh" else "Neutral baseline 30.0"
+            bl_lbl = (f"空话/未提基准 {base_val:.1f}" if conv_val else f"中性基准 {base_val:.1f}") if lang == "zh" else (f"Hollow/missed {base_val:.1f}" if conv_val else f"Neutral baseline {base_val:.1f}")
             elems.append(
                 f'<text x="{right - 6}" y="{y - 7:.1f}" text-anchor="end" '
                 f'font-size="12.5" font-weight="600" fill="#64748B">{bl_lbl}</text>'
@@ -172,6 +183,17 @@ def render_aa_ladder_svg(summary: dict, registry: dict, lang: str) -> str:
             stroke = "#CBD5E1" if v == 0 else "#EDF2F7"
             elems.append(f'<line x1="{left}" y1="{y:.1f}" x2="{right}" y2="{y:.1f}" stroke="{stroke}" stroke-width="1.2"/>')
         elems.append(f'<text x="{left - 14}" y="{y + 5:.1f}" text-anchor="end" font-size="13.5" fill="#475569">{v}</text>')
+    if conv_val is not None:
+        cy = y_of(conv_val)
+        elems.append(
+            f'<line x1="{left}" y1="{cy:.1f}" x2="{right}" y2="{cy:.1f}" '
+            f'stroke="#0F766E" stroke-width="1.4" stroke-dasharray="4,4" opacity="0.7"/>'
+        )
+        cl_lbl = f"常规原则线 {conv_val:.1f}" if lang == "zh" else f"Conventional line {conv_val:.1f}"
+        elems.append(
+            f'<text x="{right - 6}" y="{cy - 6:.1f}" text-anchor="end" '
+            f'font-size="12" font-weight="600" fill="#0F766E">{cl_lbl}</text>'
+        )
 
     # Unranked divider
     if 0 < ranked_count < n:
@@ -251,16 +273,18 @@ def render_aa_ladder_svg(summary: dict, registry: dict, lang: str) -> str:
 
     if lang == "zh":
         title = "跑分天梯对比图：外部通用能力（AA Index）与 Meta-bench 百分制得分"
+        bl_note = f"空话基准 {base_val:.1f} / 常规原则 {conv_val:.1f}" if conv_val else f"中性基准 {base_val:.1f}"
         subtitle = (
-            "盲评裁判：GPT-6.2 Sol（medium） · 每个模型独立作答 4 次 · 内部原分计算，报告统一折算百分制（中性基准 30.0）"
+            f"盲评裁判：GPT-6.2 Sol（medium） · 每个模型独立作答 4 次 · 内部原分计算，报告统一折算百分制（{bl_note}）"
         )
         y_label = "Meta-bench 百分制得分（满分 100）"
         f1 = "通用跑分天梯从低到高 →  横轴按 Artificial Analysis Intelligence Index（max 推理强度，截至 2026-12-06）升序排列。"
         f2 = "跨框架提示：OpenAI 在 Codex CLI 实测，Claude 5.5 与 Gemini 在 Antigravity 空目录隔离会话实测；*Hydrogen 实测为 medium（AA 41，max 为 54）。"
     else:
         title = "Capability Ladder vs. Meta-bench Score (0–100 Normalized Scale)"
+        bl_note = f"hollow {base_val:.1f} / conventional {conv_val:.1f}" if conv_val else f"neutral baseline {base_val:.1f}"
         subtitle = (
-            "Blind judge: GPT-6.2 Sol (medium) · 4 independent runs per model · Raw internal math normalized to 0–100 (neutral baseline 30.0)"
+            f"Blind judge: GPT-6.2 Sol (medium) · 4 independent runs per model · Raw internal math normalized to 0–100 ({bl_note})"
         )
         y_label = "Meta-bench Score (out of 100)"
         f1 = "Increasing general capability ladder →  Ordered by Artificial Analysis Intelligence Index (max effort, as of 2026-12-06)."
@@ -373,7 +397,8 @@ def _layout_panel_labels(
     return placed
 
 
-def render_release_timeline_svg(summary: dict, registry: dict, lang: str) -> str:
+def render_release_timeline_svg(summary: dict, registry: dict, lang: str, rubric: dict | None = None) -> str:
+    base_val, conv_val = _baseline_from_rubric(rubric or {})
     dated = [m for m in summary if registry[m].get("release_date")]
     if not dated:
         raise ValueError("no models with release_date to plot on release timeline")
@@ -466,16 +491,16 @@ def render_release_timeline_svg(summary: dict, registry: dict, lang: str) -> str
             lx += 145
 
         reserved = []
-        # Horizontal gridlines + 30.0 neutral baseline placed in open August span
+        # Horizontal gridlines + dynamic neutral/hollow baseline placed in open August span
         bl_x = left + (right - left) * 0.25
         for v in range(0, y_max + 1, 10):
             y = py_of(v)
-            if v == 30:
+            if abs(v - base_val) < 0.01:
                 elems.append(
                     f'<line x1="{left}" y1="{y:.1f}" x2="{right}" y2="{y:.1f}" '
                     f'stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="6,5"/>'
                 )
-                bl_lbl = "中性基准 30.0" if lang == "zh" else "Neutral baseline 30.0"
+                bl_lbl = (f"空话基准 {base_val:.1f}" if conv_val else f"中性基准 {base_val:.1f}") if lang == "zh" else (f"Hollow {base_val:.1f}" if conv_val else f"Neutral baseline {base_val:.1f}")
                 elems.append(
                     f'<text x="{bl_x:.1f}" y="{y - 6:.1f}" text-anchor="middle" '
                     f'font-size="12" font-weight="600" fill="#64748B">{bl_lbl}</text>'
@@ -485,6 +510,17 @@ def render_release_timeline_svg(summary: dict, registry: dict, lang: str) -> str
                 stroke = "#CBD5E1" if v == 0 else "#EDF2F7"
                 elems.append(f'<line x1="{left}" y1="{y:.1f}" x2="{right}" y2="{y:.1f}" stroke="{stroke}" stroke-width="1.2"/>')
             elems.append(f'<text x="{left - 12}" y="{y + 4.5:.1f}" text-anchor="end" font-size="13" fill="#475569">{v}</text>')
+        if conv_val is not None:
+            cy = py_of(conv_val)
+            elems.append(
+                f'<line x1="{left}" y1="{cy:.1f}" x2="{right}" y2="{cy:.1f}" '
+                f'stroke="#0F766E" stroke-width="1.3" stroke-dasharray="4,4" opacity="0.65"/>'
+            )
+            cl_lbl = f"常规原则 {conv_val:.1f}" if lang == "zh" else f"Conventional {conv_val:.1f}"
+            elems.append(
+                f'<text x="{right - 6}" y="{cy - 6:.1f}" text-anchor="end" '
+                f'font-size="11.5" font-weight="600" fill="#0F766E">{cl_lbl}</text>'
+            )
 
         # Vertical date guide lines
         panel_dates = sorted({registry[m]["release_date"] for m in panel["models"]})
@@ -543,19 +579,21 @@ def render_release_timeline_svg(summary: dict, registry: dict, lang: str) -> str
             )
 
     last_bot = panels[-1]["bottom"]
+    bl_desc_zh = f"空话基准 {base_val:.1f} / 常规原则 {conv_val:.1f}" if conv_val else f"虚线 {base_val:.1f} 为平庸无冲突基准"
+    bl_desc_en = f"hollow {base_val:.1f} / conventional {conv_val:.1f}" if conv_val else f"dashed line = {base_val:.1f} neutral baseline"
     if lang == "zh":
         title = "按推出时间对比：模型迭代越新，长程 Agent 元认知越强吗？"
         subtitle = "横轴按首次宣布发布日期等比例排列（2026 年） · 同色折线连接同一产品线迭代轨迹 · 纵轴为百分制四轮均分"
-        y_label = "Meta-bench 百分制均分（满分 100，虚线 30.0 为平庸无冲突基准）"
+        y_label = f"Meta-bench 百分制均分（满分 100，{bl_desc_zh}）"
         x_label = "首次宣布推出日期（2026 年，间距对应实际相隔天数）"
-        f1 = "同一产品线在 9–10 月达到阶段高点（如 GPT-6.1 Sol 44.1、Claude Sonnet 5.5 44.1、Gemini 4 Carbon 42.7），11 月偏向极致收敛的新版本并未单调上升。"
+        f1 = "同一产品线在迭代过程中并非单调上升，可直观对比 9 月 Astra、11 月初 6.2 Astra、11 月底 Gemini 4 与 Claude 5.5 的长期位置。"
         f2 = "注：无独立模型发布日期的 3 个 Gemini Pro Orchestrator 编排端点未列入时间轴（均分见跑分天梯对比图）。"
     else:
         title = "By Release Date: Do Newer Model Releases Improve on Meta-bench?"
         subtitle = "Proportional calendar timeline by first-announced release date (2026) · Lines connect model lineages · 0–100 scale"
-        y_label = "Meta-bench 4-Run Mean (out of 100; dashed line = 30.0 neutral baseline)"
+        y_label = f"Meta-bench 4-Run Mean (out of 100; {bl_desc_en})"
         x_label = "First-announced release date (2026, spacing proportional to elapsed days)"
-        f1 = "Multiple lineages peak in Sept–Oct (GPT-6.1 Sol 44.1, Claude Sonnet 5.5 44.1, Gemini 4 Carbon 42.7) rather than climbing monotonically in November."
+        f1 = "Newer releases within a lineage do not rise monotonically; compare Sept Astra, early-Nov 6.2 Astra, late-Nov Gemini 4, and Claude 5.5 on the shared timeline."
         f2 = "Note: The three Gemini Pro Orchestrator endpoints have no standalone model release dates and appear in the capability ladder chart."
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family='{FONT_STACK}'>
@@ -790,10 +828,10 @@ def main() -> None:
         point_ids, summary = summarize_responses([Path(p) for p in args.responses], rubric, registry)
 
         svg_map: dict[Path, str] = {
-            out_dir / "scores-zh.png": render_aa_ladder_svg(summary, registry, "zh"),
-            out_dir / "scores-en.png": render_aa_ladder_svg(summary, registry, "en"),
-            out_dir / "release-scores-zh.png": render_release_timeline_svg(summary, registry, "zh"),
-            out_dir / "release-scores-en.png": render_release_timeline_svg(summary, registry, "en"),
+            out_dir / "scores-zh.png": render_aa_ladder_svg(summary, registry, "zh", rubric),
+            out_dir / "scores-en.png": render_aa_ladder_svg(summary, registry, "en", rubric),
+            out_dir / "release-scores-zh.png": render_release_timeline_svg(summary, registry, "zh", rubric),
+            out_dir / "release-scores-en.png": render_release_timeline_svg(summary, registry, "en", rubric),
         }
         if args.heatmap:
             svg_map[out_dir / "point-heatmap-zh.png"] = render_point_heatmap_svg(point_ids, summary, registry, "zh")

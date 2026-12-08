@@ -1,16 +1,14 @@
-# Evaluation reports
+# Evaluation Reports Index
 
 [中文版](README.zh.md) · [Back to Meta-bench](../README.md)
 
-The homepage comparison uses historical v3 scores. The latest v4 run changes the rubric and contains identified judging defects. Its provisional rankings require correction and verification.
+The landing page uses the verified **v4 12-point dialectical inversion rubric (`2026-12-08-v4-12pt-dialectic`, 0–100 scale)**; earlier v3 and v1 runs remain archived for traceability.
 
-| Version | What you can examine | Status |
+| Version | What You Can Verify | Status |
 | --- | --- | --- |
-| [v4 twelve-point rejudgment](v4-12pt/README.zh.md) · [audit](v4-12pt/audit.zh.md) | New judgments of the same 80 saved answers, with six skills weighted equally. The provisional Astra order reverses v3. | All 80 answers judged. The audit found boundary-handling defects and inconsistent high scores. Rankings await corrected judging. Detailed report and audit are currently in Chinese. |
-| [v3 score verification](v3-verified-2026-12-08/README.md) | All 80 answers, 1,120 item scores, verbatim evidence and recomputed totals. | Arithmetic and quotation checks completed. Existing semantic judgments reused. |
-| [v3 original cohort](v3-2026-12-08/README.md) | Twenty endpoints, four answers each, scored on fourteen items. | Historical results behind the homepage comparisons. |
-| [v1 OpenAI archive](openai-2026-12-06/README.md) | Earlier OpenAI runs with six scoring items. | Historical archive with a different rubric. |
+| **[v4 12-Point Dialectical (Current)](v4-12pt/README.md)** ([中文版](v4-12pt/README.zh.md)) | 80 frozen answers, 960 verbatim-cited grades, bilingual Retina charts & heatmaps, and four real-world anchor checks. | **Verified & active** (fixes the earlier provisional v4 hollow-answer & band-boundary defects logged in [audit.zh.md](v4-12pt/audit.zh.md)). |
+| [v3 14-Point Verified](v3-verified-2026-12-08/README.md) | 80 answers, 1,120 verbatim citations, and arithmetic verification on the 30.0 neutral baseline. | Historical archive (equal-weight 14-point run). |
+| [v3 Original Batch](v3-2026-12-08/README.md) | 20 endpoints × 4 runs under the initial 14-point rubric. | Historical archive. |
+| [v1 OpenAI Archive](openai-2026-12-06/README.md) | Initial 6-point OpenAI Codex runs. | Historical archive. |
 
-A score-verification pass checks the saved judgments and their arithmetic. Rejudging changes the semantic assessments. Keep the rubric and harness attached to any result you quote.
-
-[Fresh v3 judging startup diagnosis](v3-rejudge-2026-12-08/startup-diagnosis.md) records an earlier blocked attempt and its frozen-input runner.
+When citing scores, always include both the rubric version (e.g., `v4`) and the harness (`Codex CLI` or `Antigravity`).

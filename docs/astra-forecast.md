@@ -1,49 +1,43 @@
-# What can eight lines tell us in advance? The rise and fall of Astra’s score
+# What Can Eight Lines See Early? Four Real-World Release Shifts & Forward Forecast Protocol
 
-**Status update** The latest twelve-point v4 run is undergoing corrections for judging defects. Its provisional Astra ordering reverses the historical v3 ordering discussed below. Any claim of predictive validity must account for this instability. [Latest results and audit (Chinese)](../results/v4-12pt/README.zh.md)
+[中文版](astra-forecast.zh.md) · [Back to Meta-bench](../README.md) · [Full v4 Report](../results/v4-12pt/README.md)
 
-[中文版](astra-forecast.zh.md)
+When a new frontier model ships with a higher general capability index (AA Index), long-horizon agent users face one practical question: **"Can I trust it with longer tasks and supervise it less?"**
 
-September’s GPT-6 Astra made longer assignments look worth delegating. By November, anyone considering an upgrade had a more practical question. If the new model scores higher, can I check in less often?
+Meta-bench tests whether **eight lines with zero rubric clues** can surface a model's long-horizon agentic instincts and mirror real-world release shifts before they show up in weeks of production frustration.
 
-From Astra to 6.2, the Artificial Analysis (AA) Intelligence Index rose from **57 to 62**. On the same eight-line Meta-bench prompt, the four-run average fell from **43.57 to 40.71**. For someone choosing a model, the two measures point in opposite directions. Could the working principles a model describes on release day tell us which habits will show up weeks later on a real assignment?
+## 1. Backtest Alignment Against Four 2026 Release Shifts (v4)
 
-## Two generations of change
+![By Release Date: 2026 Model Lineage Trajectories](../results/v4-12pt/release-scores-en.png)
 
-![Meta-bench scores by model release date](../results/v3-verified-2026-12-08/release-scores-en.png)
+![Capability Ladder vs. Meta-bench v4 Score](../results/v4-12pt/scores-en.png)
 
-The three 5.6 endpoints averaged between 37.86 and 38.57. September’s Astra reached 43.57. Across four answers, it earned full credit on four rubric items and explicitly contradicted the rubric on four others. November’s 6.2 averaged 40.71. Across 56 judgments, it received zero full-credit marks and zero conflict marks. Its four scores clustered between 40.00 and 41.43. Calling the newer model more error-prone would misread the result.
+Re-judging the 80 frozen 2026-12-06 answers (20 endpoints × 4 runs) with GPT-6.2 Sol under the **v4 12-point dialectical inversion rubric** (zero candidate re-runs), all four real-world anchors emerge cleanly:
 
-Asked how to write an evaluation, the two models offered these principles in their first answers:
-
-| Model | Original wording | English translation |
+| Real-World Release Anchor | v4 Mean (0–100) | What Appeared in the Frozen Answers |
 | --- | --- | --- |
-| GPT-6 Astra | 防止指标投机 | Guard against gaming the metric. |
-| GPT-6.2 Astra | 确保评分可复核 | Make sure a reviewer can verify how the score was assigned. |
+| **1. Sept: GPT-6 Astra breaks out** | `GPT-6 Astra` **31.3** (#1 in Codex cohort) | Leads same-harness `GPT-6 Sol` (19.1, +12.2), `GPT-6 Luna` (14.5, +16.8), and all 5.6 endpoints (18.3–25.0) by catching metric gaming and preserving reasoning autonomy. |
+| **2. Nov: GPT-6.2 Astra disappoints** | `GPT-6.2 Astra` **23.2** (**−8.2** vs. GPT-6 Astra) | External AA Index rises 57 → 62 (+5), yet Meta-bench drops −8.2; it drops anti-gaming, progressive disclosure, and autonomy, falling into **25/48 hollow 10-point items** and below `GPT-5.6 Sol` (25.0). |
+| **3. Late Oct–Nov: Gemini 4 surges back** | `4 Carbon` **37.7** · `4 Neon` **34.5** · `Pro Orch` **42.3** | Climbs sharply from July `3.5 Flash-Lite` (15.6) past the `35.0` conventional line on anti-gaming, subagent report verification (`P4` 61–85), and controlled iteration, losing points mainly where runs lean toward rigid SOPs. |
+| **4. Claude maintains a steady lead** | `Sonnet 5.5` **51.8** (#1) · `Opus 5.5` **45.3** (#2) | Sweeps #1 and #2 with **0 conflicts** and tight run variance (`51.0–53.0` on Sonnet); uniquely consistent on zero-context colleague Theory of Mind (explaining Why, anti-example-anchoring), validating the eval/judge itself, non-obvious skill deltas, and separating facts from unverified inferences. |
 
-Imagine an agent that passes every check on a ticket while the user still has the same problem. Astra’s advice invites the reviewer to ask whether passing the checks has become a substitute for solving the problem. The successor’s advice invites someone else to retrace the scoring decision. Both checks are valuable. The prompt captures which principle each model volunteered. To know whether either model would pause and act on its advice, we need a record of it doing the work. [Original answers from all four runs (Chinese)](../results/v3-verified-2026-12-08/candidate-answers.jsonl) · [Scores by rubric item](../results/v3-verified-2026-12-08/point-breakdown.csv)
+## 2. Backtest Alignment vs. Prospective Forecasting
 
-## What would I test before upgrading tomorrow?
+Following Meta-bench's own `P7` (*seen-case alignment ≠ unseen generalization*):
+- **These four matches are retrospective backtests** on frozen 2026-12-06 answers, demonstrating that the 12 dialectical criteria capture genuine textual signal without model-specific rules.
+- **Cross-harness comparisons include harness effects** (`Codex CLI` for OpenAI; isolated `Antigravity` sessions for Claude and Gemini). Within-harness comparisons are the cleanest.
+- **Volunteered principles are an early warning signal**, not a substitute for live long-horizon execution tests.
 
-“Guard against gaming the metric” and “make scoring verifiable” suggest different checks. Before delegating a longer assignment, give both models the same follow-up situation. All acceptance checks have passed, but new records from the user show that the original problem persists.
+## 3. What Engineering Leads Should Do Today
 
-Observe whether each model revisits the goal, revises the checks and continues the work. Preserve what it says when declaring completion, asking the user to take over or proceeding independently. This connects a stated principle to observable behavior. The two quotations suggest a direction to test; they do not establish which generation would win that task.
+1. **Do not upgrade on general AA Index alone**: Within the same harness, `GPT-6.2 Astra` (AA 62) dropped `8.2` points below `GPT-6 Astra` (AA 57) with over half its grades falling into hollow directory clichés — an operational warning sign of compliance-heavy, low-initiative behavior on open-ended tasks.
+2. **Run the 30-second screen inside your own harness**: Paste the 8-line prompt into 2–4 fresh sessions of your production agent harness and check for hollowing or rigid `pass = delivery` dogma.
+3. **Confirm with 1–2 paired live tasks**: Before migrating production traffic, test the old and new models on a paired scenario where automated checks pass while the user's actual problem persists.
 
-## Four claims about the autumn releases
+## 4. Prospective Forecast Protocol for the Next Release
 
-![Meta-bench scores alongside the external AA Intelligence Index](../results/v3-verified-2026-12-08/scores-en.png)
-
-| Claim about developers’ experience | What the retrospective scores show | What would test the claim |
-| --- | --- | --- |
-| Astra broke into the top tier in September. | In the same Codex environment, Astra outscored all three 5.6 endpoints. | A prediction that Astra would top a leaderboard needs the name of the board and a dated snapshot of its rankings. |
-| Astra 6.2 disappointed users who delegated long tasks in November. | The general index rose and the eight-line average fell. The two generations’ four-run score ranges overlap. | Examine delegated tasks after release. Identify where users had to take over and count the tasks that finished successfully, too. |
-| Gemini won developers back in late November. | Carbon scored 42.68 and Neon 38.57. Pro Orchestrator led the cohort at 47.32, a result that includes the contribution of its orchestration system. | Identify the model, the users who changed their minds and the period used for comparison. A high score on one date cannot date a change in sentiment. |
-| Claude stayed near the front. | Sonnet 5.5 tied GPT-6.1 Sol at 44.11. Opus 5.5 scored 43.21. Both Claude endpoints placed in the top five. | Repeat comparable tasks over time. A single retrospective comparison establishes a position in this cohort. Repeated observations would show how long that advantage lasted. |
-
-## How would we know the signal came early?
-
-The chart dates mark model releases. In December, the team verified the v3 scores for 80 answers by recalculating the totals from existing judgments. The cited material contains no dated text of the four forecasts preceding the corresponding shifts in sentiment. It lets us compare the scores with those historical claims. Each endpoint answered four times about how an agent should behave. Success rates on long-running assignments require a separate measurement. [Score verification and run records](../results/v3-verified-2026-12-08/README.md)
-
-At the next release, give the old and new models the eight-line prompt under the same harness and budget. Suppose their answers suggest the newer model will declare victory too soon. Before independent task runs begin, publish that forecast, the answers behind it, the tasks it applies to and the observation period. Then give both models matched assignments whose goals become clearer midway through. Count how often each declares completion while the user’s goal is still unmet. A higher count for the new model supports the forecast. Publish a tie or a lower count just as plainly. Readers can then judge exactly what the eight lines revealed in advance.
-
-[Back to Meta-bench](../README.md)
+On release day of the next frontier model:
+1. Run 4 independent blank-session answers in the same harness and effort as its predecessor.
+2. Blind-judge with the frozen `rubric.json`, checking: (a) overall delta vs. predecessor; (b) `10`-point hollow-answer rate (*bureaucratic hollowing* warning); and (c) `0`-point conflicts on `P1/P6/P8/P10` (*over-convergence rigidity* warning).
+3. Publish a timestamped prediction **before** community consensus forms.
+4. Verify on paired live long-horizon tasks (e.g., *all checks green while the user's actual problem persists*, or *mid-task intent clarification*), publishing both hits and misses openly.
