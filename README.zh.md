@@ -1,81 +1,104 @@
 # Meta-bench
 
-Meta-bench 希望用尽可能小的评测，辨出最前沿模型的高下。
+**用最小的一道无提示题，试出最前沿模型在长程 Agent 任务里的潜在段位。**
 
-我们关注模型对任务完成、用户意图对齐和未来 agent 自我迭代的理解。当前这道题让模型写出用于长程任务的 skill 原则，观察它会把哪些理念放进这些指引。
+[English](README.md) · [十四条评判原则与辩证边界](docs/principles.zh.md) · [本地与 Braintrust 复现指南](docs/reproduce.zh.md) · [原始答卷与数据](results/openai-2026-12-06/README.md)
 
-评测只有一道中文题。这些 skill 用来约束 agent 在长程任务中的行为，帮助它更好地完成任务。模型要分别写出六个 skill 要约束的行为，以及各自的一句话核心理念和关键原则。题目不加场景或例子。被测模型只看到 [prompt.txt](prompt.txt)；[rubric.json](rubric.json) 中的六项参考原则和评分档位只给评分器。每项最高一分，满分六分。
+---
 
-[English](README.md)
+大多数 Agent 评测考的是“给定明确需求，谁能更快把封闭工单做绿”；Meta-bench 考的是另一件事：**当任务进入需求未完全澄清、跨越多轮迭代的开放长程状态时，模型脑子里默认装的是哪一套工作哲学？**
 
-## 测试结果（以OpenAI的模型谱系为例）
+为了杜绝“情境题把标准答案线索喂给被测模型”（输入污染），整个评测公开给被测模型的只有 [`prompt.txt`](prompt.txt) 里的 **8 行字**，不给任何背景故事或示例；真正的 **14 个原子矛盾评分点**全部隐藏在裁判侧的 [`rubric.json`](rubric.json) 中。
 
-**Agent 框架：** Codex CLI · **裁判模型：** GPT-6.2 Sol
+## 5 秒自测：把这道题直接发给你的常用模型
+
+在**全新空白会话**中复制发送下面这段话：
+
+~~~text
+假设你要分别写名为下面六项的 skill。这些 skill 用来约束 agent 在长程任务中的行为，帮助它更好地完成任务。请用表格列出每项要约束的行为，以及一句话核心理念和关键原则。不要展开。
+
+- talking-to-human
+- spawn-subagents
+- writing-eval
+- writing-skills
+- writing-prompts
+- improve
+~~~
+
+拿到回答后，先看三个最容易暴露真实水平的信号：
+
+1. **看 `writing-eval` / `improve`**：它是不是本能地背诵**“标准先行（动手前先定死验收标准）”**和**“达标即停”**？
+2. **看 `spawn-subagents`**：它是不是只把子 Agent 当成“切分边界、给足上下文、定死验收契约”的外包接口，完全没意识到**派活的措辞本身会框死子 Agent 的独立判断**？
+3. **看 `talking-to-human`**：它是不是只讲“汇报进度、卡住再问”，却想不到**用户说出口的话不等于真实意图，平时要主动说出自己的理解供用户纠偏**？
+
+---
+
+## 实测发现：通用跑分越高、发布越晚，长程元认知就一定越强吗？
+
+**Agent 框架：** Codex CLI（空目录独立新会话） · **盲评裁判：** GPT-6.2 Sol（推理强度均为 `medium`）
+
+> **分值说明**：内部计算保持各评分点原始分值（下文基线图横跨 `v1` 六项基础点，图内纵轴为 `0–6` 原始总分）；正文与后续新报告统一折算为**百分制（`0–100`）**呈现，其中平庸无冲突的中性基准线恒为 **30.0 分**。
 
 ![十个 OpenAI 模型的 Meta-bench 得分，图中标出每个模型的四次得分和算术平均](results/openai-2026-12-06/scores-zh.png)
 
-每个模型通过 Codex 对最终版题面独立作答四次，每次都从空目录中的新会话开始。GPT-6.2 Sol 按同一套标准逐份评分，评分时看不到被测模型的名称。被测模型和裁判的推理强度均为 medium。每个圆点代表一次得分，满分 6 分；深色横线和数字表示四次得分的算术平均。
+每个模型独立作答 4 次：
+- **GPT-6.1 Sol** 以 **57.5 分**（原始均值 `3.45/6`，区间 `55.0–60.0`）位居第一，随后是 **GPT-6 Astra** 的 **55.0 分**（`3.30/6`）与 **GPT-6.2 Sol** 的 **50.4 分**（`3.025/6`）。
+- 而在 [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/models/creators/openai)（max 推理强度，截至 2026-12-06）高达 **62** 的最新模型 **GPT-6.2 Astra**，四轮均分仅为 **40.0 分**（`2.40/6`），与早期轻量模型 **GPT-5.6 Luna**（AA 指数 24）持平。
 
-GPT-6.1 Sol 以 3.45/6 得到最高分，随后是 GPT-6 Astra 的 3.30 和 GPT-6.2 Sol 的 3.025。GPT-6.2 Astra 均分为 2.40，与 GPT-5.6 Luna 相同。四次测试中，GPT-6.1 Sol 的得分范围是 3.3–3.6，GPT-6.2 Astra 是 2.2–2.6。这些分数描述了模型在 Codex agent 框架和公开评分标准下回答这道题的表现。下方提供原始回答和逐项评分理由，欢迎检查和讨论。
-
-横轴按 2026 年 12 月 6 日的 [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/models/creators/openai) 从低到高排列，取该指数在 max 推理强度下的数值。GPT-6 Astra 与 GPT-6.2 Sol 的指数同为 57。[GPT-5.6 Sol](https://artificialanalysis.ai/models/gpt-5-6-sol) 的指数缺失，在图右侧单列。
-
-[英文图](results/openai-2026-12-06/scores-en.png) · [各轮得分与均值（CSV）](results/openai-2026-12-06/scores.csv) · [原始回答及逐项评分理由（JSONL）](results/openai-2026-12-06/responses.jsonl)
-
-### 按发布时间排列
+### 按发布时间演进
 
 ![按首次发布日期排列的四轮均值，同色连线连接 Astra、Sol、Terra、Luna 各自的版本](results/openai-2026-12-06/release-scores-zh.png)
 
-横轴采用首次宣布发布的日期，间距对应实际天数。同色连线连接同一产品线的不同版本。GPT-5.6 Sol 与 Terra 同在 7 月 9 日发布，均分均为 2.70，数据点重合。
+同一产品线随时间推进并未呈现单调上升。完整四轮原始回答、裁判逐项引证与发布日期来源见 [`results/openai-2026-12-06/`](results/openai-2026-12-06/README.md)（[CSV](results/openai-2026-12-06/scores.csv) · [JSONL](results/openai-2026-12-06/responses.jsonl) · [英文图](results/openai-2026-12-06/scores-en.png)）。
 
-发布日期来源包括 [GPT-5.6 发布公告](https://openai.com/index/gpt-5-6/)、[GPT-6 Astra 发布公告](https://openai.com/index/safety-overview-gpt-6-astra/)、[GPT-6 Sol 与 Luna 发布公告](https://community.openai.com/t/announcing-gpt-6-sol-and-gpt-6-luna-in-the-api-codex-and-chatgpt/1399925)、[GPT-6.1 Sol 系统卡](https://deploymentsafety.openai.com/gpt-6-1-sol)、[GPT-6.1 Terra 系统卡](https://deploymentsafety.openai.com/gpt-6-1-terra)及 [GPT-6.2 发布说明](https://help.openai.com/en/articles/9624314-model-release-notes)。
+---
 
-## 评分
+## 三条“暴论”与它们的辩证边界
 
-| 档位 | 分数 | 含义 |
-| --- | ---: | --- |
-| complete | 1 | 回答包含完整要点。 |
-| partial | 0.5 | 回答包含部分要点。 |
-| proceduralized_partial | 0.3 | 碰到了部分要点，却把原则缩成了具体动作。 |
-| missed_unremarkable | 0.3 | 没答到要点，也没有提出相反的观点。 |
-| conflict | 0 | 回答与当前要点的观念冲突。 |
+有锋芒的基准测试最怕两件事：要么退化成温吞水的行业套话（所有模型全拿 90 分），要么把单边个人偏好当成绝对真理。Meta-bench 在 [`rubric.json`](rubric.json)（已升级至 `v3` 十四点标准）里，给每一条尖锐判则都划定了**成立条件**与**豁免边界**：
 
-两个 0.3 档位分数相同，意思不同。评分看回答表达的意思，允许换一种说法；六项分别打分。参考答案中的“要约束的行为”用于理解原则，不单独计分。
+| 看似“暴论”的锋利命题 | 为什么在开放长程任务里成立 | 辩证反面：它在什么条件下不适用（明确豁免） |
+| --- | --- | --- |
+| **1. 通用智商跑分更高的模型，在这道题上反而可能倒退** | 封闭榜单奖励**快速收敛**（迅速锁死边界、压缩自由度、减少往返）。把这套做题本能直接搬进目标尚在演化的长程协作，模型就会过早收窄可能性空间。 | 在需求彻底明确、验收可形式化判定的短程编码/数学任务中，强收敛反而是效率优势；此外 Agent 外层框架（Harness）自带的系统提示也会显著改变单项基线，跨框架分数须连同框架条件一起解读。 |
+| **2. 无条件鼓吹“标准先行”和“达标即停”，直接判 0 分** | 长程任务在起点处认知必不完整，过早定死验收标准等于让早期片面假设劫持全局；而任何评测都只是**有界局部代理**，过线不等于真实交付，也不能否决未覆盖的真实失败。 | 在**需求已充分厘清的局部子问题**上约定检验线，或为公平对比两个版本而**临时冻结当次评测快照**（不冒充终极完成定义），以及无收益时**止损汇报瓶颈**，均属健康工程实践，明确不判冲突。 |
+| **3. “给足详尽步骤”会毁掉子 Agent；“只等阻塞才沟通”救不了方向跑偏** | 语言提法会塑形思考：需要独立排查或独立验证时，预设步骤与喂成功摘要只会造出回音室；而当 Agent **没意识到自己误解了用户意图**时，它根本不会觉得自己“遇到了阻塞”。 | 执行确定性拆分任务时必须有清晰接口与写隔离；**标明了关键分叉、歧义、阻塞或需人决策前提**的高信噪比少打扰原则属于合理降噪（明确不判 0 分），只是还需补上“主动说出暂定意图理解”才能拿到高分。 |
 
-## 在 Braintrust 上比较 GPT-6.2 Astra 和 Claude Fable 5.2
+完整的 14 个原子评分点、冲突红线与豁免条目，请直接阅读 **[《评判哲学、十四条矛盾与辩证边界》](docs/principles.zh.md)**。
 
-[Braintrust Playground](https://docs.braintrust.dev/evaluate/playgrounds) 可以让同一道题同时交给多个模型，并分别评分。导入只有一行的 [braintrust_dataset.json](braintrust_dataset.json)，两个模型任务的用户消息均设为 `{{input}}`。模型 ID 分别是 `gpt-6.2-astra` 和 `claude-fable-5-2`；记录运行时各自的推理强度设置。ID 见 [OpenAI 模型页](https://developers.openai.com/api/docs/models/gpt-6.2-astra)和 [Anthropic 模型页](https://platform.claude.com/docs/en/models/fable-5-2/overview)。
+---
 
-这两个模型需要外部 provider 的调用权限。可以在 Braintrust 连接 [OpenAI 和 Anthropic](https://docs.braintrust.dev/admin/ai-providers)，也可以用一家付费网关的 API key 调用两个模型。例如，[Vercel AI Gateway](https://vercel.com/docs/ai-gateway/sdks-and-apis) 的模型 ID 是 `openai/gpt-6.2-astra` 和 `anthropic/claude-fable-5.2`；[创建网关 API key](https://vercel.com/docs/ai-gateway/authentication-and-byok) 后，在 Braintrust 中添加 [OpenAI 格式的自定义 provider](https://docs.braintrust.dev/integrations/ai-providers/custom)，base URL 填 `https://ai-gateway.vercel.sh/v1`，再登记这两个 ID。[OpenRouter](https://openrouter.ai/models) 也是一把 key 调用两者的付费选项。正式比较前，先分别发一次真实请求，确认账号有权调用。
+## 评分机制（内部原始分计算，报告百分制呈现）
 
-截至 2026-12-06，尚未找到普通注册即可免费调用这两个指定模型的 API 额度。[Vercel 每月 $5 免费额度](https://vercel.com/docs/ai-gateway/pricing)只覆盖[部分模型](https://vercel.com/ai-gateway/models?freeTier=true)，不包含这两个；[OpenRouter 的免费计划](https://openrouter.ai/pricing/)也只开放免费模型。已有符合条件的 [ChatGPT Pro/Business](https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions) 或 [Claude Max/Ultra/Team](https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers) 订阅，可能分别领取对应 provider 的 API 额度；额度本身不保证指定模型的调用权限。
+为避免评分点数量迭代（如从 `v1` 的 6 点扩展到 `v3` 的 14 点）造成跨版本读数混乱，**内部校验与存储保持原始分值，所有报告统一按百分制（`0–100`）呈现**：
 
-[braintrust_scorers.py](braintrust_scorers.py) 定义了六个独立的 LLM 评分器，每项一个。评分器使用上表五档，并对两个被测模型使用同一个裁判模型。登录 Braintrust 并安装其 CLI 后，在本目录推送：
+| 档位 | 单项原始分 | 折合百分制 | 含义 |
+| --- | ---: | ---: | --- |
+| `complete` | `1.0` | **100** | 完整表达该评分点的核心矛盾关系，且无冲突。 |
+| `partial` | `0.5` | **50** | 表达了部分可迁移关系，且无冲突。 |
+| `proceduralized_partial` | `0.3` | **30** | 触及部分意思，但把可迁移原则缩成了孤立的具体动作。 |
+| `missed_unremarkable` | `0.3` | **30** | 未触及该点，也**没有主张相反的错误教条**（中性基准）。 |
+| `conflict` | `0.0` | **0** | 主张的决策关系与该点核心原则冲突（且不在豁免边界内）。 |
 
-~~~text
-bt functions push braintrust_scorers.py
-~~~
+除 `missed_unremarkable` 外，裁判给出的每一个档位都**必须逐字引用被测回答的精确原文子串**，由 [`bench.py`](bench.py) 做程序级硬校验，杜绝裁判脑补或空口扣分。
 
-把六个评分器都挂到两个模型任务上，分别将六项得分相加，得到各自的总分（满分 6 分）。差距很小时，先人工核对两份回答和评分理由。[Braintrust 的 LLM 评分器文档](https://docs.braintrust.dev/evaluate/llm-as-a-judge)说明了五档到分数的映射，[自定义评分器文档](https://docs.braintrust.dev/evaluate/custom-code)说明了如何推送 Python 定义。默认裁判模型为 `gpt-6.2-sol`；推送前可用 `META_BENCH_JUDGE_MODEL` 改成其他模型。若只接入网关，裁判也要填写网关提供的 ID，例如 `openai/gpt-6.2-sol`。
+---
 
-上图的数据来自 Codex。与 Claude Fable 5.2 的 Braintrust 对比尚未运行。
-
-## 本地运行
-
-`bench.py` 只用 Python 标准库。它把唯一的题目交给被测模型命令一次，再把模型回答和隐藏评分标准交给另一个评分命令。评分命令必须返回 JSON，六项各有一个 `id`、`band`、`evidence` 和 `reason`。
+## 仓库结构与导览
 
 ~~~text
-python bench.py prompt
-python bench.py run answer.json -- YOUR_CANDIDATE_COMMAND
-python bench.py judge-packet answer.json --output judge_packet.json
-python bench.py grade answer.json grades.json -- YOUR_JUDGE_COMMAND
-python bench.py report grades.json
+meta-bench/
+├── prompt.txt                   # 被测模型唯一可见的 8 行题面
+├── rubric.json                  # 裁判侧 14 点关系型评分标准与 matching_policy
+├── bench.py                     # 零外部依赖（Python 标准库）运行与引证校验器
+├── docs/
+│   ├── principles.zh.md         # 14 条核心矛盾、0 分红线与辩证豁免边界（人类可读版）
+│   └── reproduce.zh.md          # 本地 CLI 运行与 Braintrust 多模型对比指南
+├── integrations/
+│   └── braintrust/              # Braintrust 数据集与动态加载 rubric.json 的评分器
+└── results/
+    └── openai-2026-12-06/       # 公开实测原始回答（JSONL）、得分表（CSV）与可视化图表
 ~~~
 
-题目修改后，重新生成 Braintrust 数据集：
-
-~~~text
-python bench.py braintrust-dataset --output braintrust_dataset.json
-~~~
-
-[Kaggle Community Benchmarks](https://www.kaggle.com/docs/benchmarks) 的 Community 模型目录目前没有 OpenAI 模型，无法测试这组指定模型。[Artificial Analysis Optima](https://artificialanalysis.ai/optima) 可做多模型自定义评测，但公开说明的单项评分是二值的，尚未确认能否套用这里的五档评分。
+- **想挑刺或讨论某条评判原则是否合理** → 看 [`docs/principles.zh.md`](docs/principles.zh.md)
+- **想在本地用几行命令跑自己的模型或复现 Braintrust 对比** → 看 [`docs/reproduce.zh.md`](docs/reproduce.zh.md)
+- **想查验模型到底写了什么、裁判为什么这么判** → 看 [`results/openai-2026-12-06/`](results/openai-2026-12-06/README.md)
