@@ -1,5 +1,7 @@
 # What can eight lines tell us in advance? The rise and fall of Astra’s score
 
+**Status update** The latest twelve-point v4 run is undergoing corrections for judging defects. Its provisional Astra ordering reverses the historical v3 ordering discussed below. Any claim of predictive validity must account for this instability. [Latest results and audit (Chinese)](../results/v4-12pt/README.zh.md)
+
 [中文版](astra-forecast.zh.md)
 
 September’s GPT-6 Astra made longer assignments look worth delegating. By November, anyone considering an upgrade had a more practical question. If the new model scores higher, can I check in less often?

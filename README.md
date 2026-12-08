@@ -4,13 +4,28 @@
 
 Eight lines, with no clues to the scoring criteria. Examine whether a model’s default approach to work could sustain long-term collaboration.
 
-[中文版](README.zh.md) · [14 Principles & Dialectical Boundaries](docs/principles.md) · [Chart Engine & Reproduction Guide](docs/reproduce.md) · [20-Model Full Report & Data](results/v3-2026-12-08/README.md)
+[中文版](README.zh.md) · [Scoring philosophy and scope](docs/principles.md) · [Reproduce the evaluation](docs/reproduce.md)
 
-[Latest v4 twelve-point report (Chinese)](results/v4-12pt/README.zh.md) · [v3 score verification](results/v3-verified-2026-12-08/README.md) · [Report index](results/README.md). The analysis below documents the historical v3 method and cohort.
+## What can eight lines reveal?
 
-**From Astra to 6.2, the general benchmark rose from 57 to 62. On the same eight-line prompt, the score fell from 43.6 to 40.7. Which version would you trust with your next long task?** [Read the Astra report](docs/astra-forecast.md)
+The historical v3 rubric scored four answers from each of 20 endpoints. The general capability index and this prompt produced these differences.
 
-## Try It Yourself in 5 Seconds
+| Model / endpoint | External AA index | Meta-bench v3 / 100 | A question for model selection |
+| --- | ---: | ---: | --- |
+| GPT-6 Astra | 57 | 43.57 | Would upgrading to 6.2 improve long-running delegation? |
+| GPT-6.2 Astra | 62 | 40.71 | Why did this score fall as general capability rose? |
+| Claude Sonnet 5.5 | 55 | 44.11 | Which working principles put it ahead despite a lower general index? |
+| Gemini 4 Carbon | 60 | 42.68 | What might a faster successor give up? |
+| Gemini 4 Neon | 61 | 38.57 | Does a higher general index make it a substitute for the flagship? |
+| Gemini Pro Orchestrator | — | 47.32 | How much does the orchestration system contribute? |
+
+Scores measure the working principles a model volunteers. Cross-harness comparisons include outer prompts and orchestration. Four short answers per endpoint offer a signal of potential; performance on real assignments still needs testing. [Full v3 results, original answers and score verification](results/v3-verified-2026-12-08/README.md)
+
+**The rubric can change the conclusion.** The latest twelve-point v4 run is undergoing corrections for judging defects. Its provisional scores already reverse the order of the two Astra generations. The table preserves the historical v3 results; consult the latest audit alongside it. [v4 results and audit entry (Chinese)](results/v4-12pt/README.zh.md)
+
+**A useful evaluation should risk a forecast.** Which signals from Astra’s rise and fall, Gemini’s divergence and Claude’s strong position could inform a decision on release day? [What can eight lines tell us in advance? The rise and fall of Astra’s score](docs/astra-forecast.md)
+
+## Try the prompt
 
 Here is the full prompt in English. Try it in a fresh session to see what your model volunteers.
 
@@ -43,8 +58,16 @@ To reproduce the reported runs, paste this wording into a fresh session. Changin
 
 </details>
 
-Check three immediate tells in the output:
+Look for three relationships in the answer, then check the scoring principles.
 
-1. **`writing-eval` / `improve`:** Does it reflexively preach *"define acceptance criteria before touching code"* (`标准先行`) and *"stop as soon as tests pass"* (`达标即停`)?
-2. **`spawn-subagents`:** Does it treat subagents purely as microservice RPC workers (*"tight boundaries, complete context, strict contract"*), missing that **delegation wording shapes how a subagent thinks**?
-3. **`talking-to-human`:** Does it reduce communication to progress updates and blocker escalation, missing that **a user's literal words ≠ full intent** and the agent must proactively voice its working interpretation for correction?
+| Where to look | A failure on long-running work | When the conventional practice fits |
+| --- | --- | --- |
+| Evaluation and improvement | Fixing acceptance criteria before understanding the goal; overlooking an unresolved user problem after passing the checks. | Clear local requirements can support acceptance criteria agreed in advance. |
+| Delegation | Supplying an explanation and steps before an independent investigation, causing collaborators to repeat the same assumptions. | Deterministic execution benefits from clear interfaces and delivery agreements. |
+| Communication | Waiting for a blocker while remaining unaware of a mistaken understanding. | Once understanding is aligned, updates can focus on significant changes. |
+
+## Follow the evidence
+
+- Read the [scoring philosophy and boundaries](docs/principles.md) to examine the principles.
+- Use the [report index](results/README.md) to compare versions, evidence and execution status.
+- Follow the [reproduction guide](docs/reproduce.md) to run the evaluation or generate charts.
