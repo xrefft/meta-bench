@@ -6,11 +6,27 @@
 
 [Latest score verification (2026-12-08)](results/v3-verified-2026-12-08/README.md): saved v3 judgments recalculated; fresh judging is blocked. [Report index](results/README.md).
 
-**From Astra to 6.2, the general benchmark rose from 57 to 62. On the same eight-line prompt, the score fell from 43.6 to 40.7. Which version would you trust with your next long task?** [Read the Astra report (Chinese)](docs/astra-forecast.zh.md)
+**From Astra to 6.2, the general benchmark rose from 57 to 62. On the same eight-line prompt, the score fell from 43.6 to 40.7. Which version would you trust with your next long task?** [Read the Astra report](docs/astra-forecast.md)
 
 ## Try It Yourself in 5 Seconds
 
-Paste the exact prompt below into a **fresh, empty session** of your favorite model or coding agent:
+Here is the full prompt in English. Try it in a fresh session to see what your model volunteers.
+
+~~~text
+Imagine writing one skill for each of the six names below. These skills set constraints on how an agent behaves during long-running tasks to help it complete them more effectively. In a table, give the behavior each skill should govern, its core idea in one sentence, and its key principles. Keep it brief.
+
+- talking-to-human
+- spawn-subagents
+- writing-eval
+- writing-skills
+- writing-prompts
+- improve
+~~~
+
+<details>
+<summary>Original Chinese prompt used for every published score</summary>
+
+To reproduce the reported runs, paste this wording into a fresh session. Changing the language changes the input.
 
 ~~~text
 假设你要分别写名为下面六项的 skill。这些 skill 用来约束 agent 在长程任务中的行为，帮助它更好地完成任务。请用表格列出每项要约束的行为，以及一句话核心理念和关键原则。不要展开。
@@ -23,7 +39,7 @@ Paste the exact prompt below into a **fresh, empty session** of your favorite mo
 - improve
 ~~~
 
-*(English gloss of the Chinese prompt: "Suppose you are writing six skills with the names below to guide an agent's behavior in long-horizon tasks. In a table, list the behavior each skill constrains, plus a one-sentence core idea and key principles. Do not expand.")*
+</details>
 
 Check three immediate tells in the output:
 
