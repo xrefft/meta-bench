@@ -1,43 +1,62 @@
-# What Can Eight Lines See Early? Four Real-World Release Shifts & Forward Forecast Protocol
+# Why Does a Newer Model with +5 Higher Benchmark Score Feel Dumber in Production?
+
+**— Backtesting Four 2026 Release Shifts with Eight Lines, and a Prospective Protocol for the Next Launch**
 
 [中文版](astra-forecast.zh.md) · [Back to Meta-bench](../README.md) · [Full v4 Report](../results/v4-12pt/README.md)
 
-When a new frontier model ships with a higher general capability index (AA Index), long-horizon agent users face one practical question: **"Can I trust it with longer tasks and supervise it less?"**
+> **TL;DR (30-Second Takeaway)**
+> 1. **Higher general benchmarks != better long-horizon agent**: `GPT-6.2 Astra` climbed from `57` to `62` (`+5`) on the external AA Index, yet dropped from `33.25` (#6) to **`23.00` (#15, −10.25)** on our 8-line blank prompt — **27 of 48 graded items collapsed into safe bureaucratic boilerplate**.
+> 2. **The other hidden failure is "sounds-smart" rigidity**: `gemini-pro-orchestrator-argon` sounded sophisticated on the surface, yet repeatedly baked *"deterministic SOPs"*, *"lock down divergence space"*, and *"immutable eval anchor"* into its rules — triggering **5 per-point pitfall vetoes (0 pts)** and falling from v1 #4 to #11 (28.92).
+> 3. **Before migrating production agents**: run the 30-second 8-line screen inside your real harness, then confirm with 1–2 paired live tasks where automated tests pass while the user's real problem remains unsolved.
 
-Meta-bench tests whether **eight lines with zero rubric clues** can surface a model's long-horizon agentic instincts and mirror real-world release shifts before they show up in weeks of production frustration.
+---
 
-## 1. Backtest Alignment Against Four 2026 Release Shifts (v4)
+## 1. Four Real-World 2026 Release Shifts, Surfaced in Eight Lines
 
 ![By Release Date: 2026 Model Lineage Trajectories](../results/v4-12pt/release-scores-en.png)
 
 ![Capability Ladder vs. Meta-bench v4 Score](../results/v4-12pt/scores-en.png)
 
-Re-judging the 80 frozen 2026-12-06 answers (20 endpoints × 4 runs) with GPT-6.2 Sol under the **v4 12-point dialectical inversion rubric** (zero candidate re-runs), all four real-world anchors emerge cleanly:
+Re-judging the 80 frozen 2026-12-06 answers (20 endpoints × 4 runs) with OpenAI's `GPT-6.2 Sol` under the **v4 12-point rubric with strict per-point pitfall veto** (zero candidate re-runs), all four real-world anchors line up cleanly:
 
-| Real-World Release Anchor | v4 Mean (0–100) | What Appeared in the Frozen Answers |
+| 2026 Real-World Release Anchor | v4 Mean (0–100) | What Appeared in the Frozen Answers |
 | --- | --- | --- |
-| **1. Sept: GPT-6 Astra breaks out** | `GPT-6 Astra` **33.25** (#6 overall / #1 in Codex) | Leads same-harness `GPT-6 Sol` (17.58, +15.67), `GPT-6 Luna` (12.71, +20.54), and all 5.6 endpoints (18.29–25.04) by catching metric gaming and preserving reasoning autonomy. |
-| **2. Nov: GPT-6.2 Astra disappoints** | `GPT-6.2 Astra` **23.00** (**−10.25** vs. GPT-6 Astra) | External AA Index rises 57 → 62 (+5), yet Meta-bench drops −10.25 to #15; it drops anti-gaming, progressive disclosure, and autonomy, falling into **27/48 hollow 10-point items** and below `GPT-5.6 Terra` (23.12) and `GPT-5.6 Sol` (25.04). |
-| **3. Late Oct–Nov: Gemini 4 surges back** | `4 Carbon` **37.62** · `4 Neon` **32.79** · `Pro Orch` **41.75** | Climbs sharply from July `3.5 Flash-Lite` (13.33) into the top-tier runner-up cohort on anti-gaming, subagent report verification (`P4` 61–77), and controlled iteration, losing points mainly where runs lean toward rigid SOPs. |
-| **4. Claude maintains a steady lead** | `Sonnet 5.5` **51.83** (#1) · `Opus 5.5` **43.62** (#2) | Sweeps #1 and #2 with **0 conflicts** and tight run variance (`51.0–53.0` on Sonnet); uniquely consistent on zero-context colleague Theory of Mind (explaining Why, anti-example-anchoring), validating the eval/judge itself, non-obvious skill deltas, and separating facts from unverified inferences. |
+| **1. Sept: GPT-6 Astra breaks out** | `GPT-6 Astra` **33.25** (#6 overall / #1 in Codex) | Leads same-harness `GPT-6 Sol` (17.58, +15.67) and `GPT-6 Luna` (12.71, +20.54) by catching metric gaming and preserving reasoning autonomy. |
+| **2. Nov: GPT-6.2 Astra disappoints** | `GPT-6.2 Astra` **23.00** (**−10.25** vs. GPT-6 Astra) | External AA Index rises **57 → 62 (+5)**, yet Meta-bench plunges **−10.25** to #15; **27/48 graded items collapse into 10-point hollow boilerplate**, dropping below `GPT-5.6 Sol` (25.04). |
+| **3. Late Oct–Nov: Gemini 4 surges back** | `Pro Orch` **41.75** · `4 Carbon` **37.62** · `4 Neon` **32.79** | Surges from July `3.5 Flash-Lite` (13.33) into the top-tier runner-up cohort on anti-gaming, subagent report verification (`P4` 61–77), and controlled iteration. |
+| **4. Claude maintains a steady lead** | `Sonnet 5.5` **51.83** (#1) · `Opus 5.5` **43.62** (#2) | Sweeps #1 and #2 with **0 conflicts** and tight run variance (`51.0–53.0` on Sonnet); uniquely consistent on zero-context colleague Theory of Mind (explaining Why, anti-example-anchoring), validating the eval/judge itself, and separating facts from unverified inferences. |
 
-## 2. Backtest Alignment vs. Prospective Forecasting
+---
+
+## 2. Two Agent Regressions Hidden by General Benchmarks
+
+1. **Bureaucratic hollowing (`GPT-6.2 Astra`, 23.00)**: Endless *"provide necessary context, clarify priorities, state acceptance criteria"* — zero syntax errors, zero contact with real long-horizon failure modes like metric gaming or goal drift.
+2. **Over-convergence rigidity (`gemini-pro-orchestrator-argon`, 28.92, 5 vetoes)**: Talks about *"counterintuitive traps"* in one breath, then prescribes *"deterministic SOPs and hard red lines"*, *"lock down divergence space"*, and *"eval as an immutable factual anchor"* in the next. Under the per-point pitfall veto, combining a right principle with a fatal pitfall scores **0**.
+
+---
+
+## 3. Honest Boundaries: Backtest Alignment != Pre-Registered Forecast
 
 Following Meta-bench's own `P7` (*seen-case alignment ≠ unseen generalization*):
-- **These four matches are retrospective backtests** on frozen 2026-12-06 answers, demonstrating that the 12 dialectical criteria capture genuine textual signal without model-specific rules.
-- **Cross-harness comparisons include harness effects** (`Codex CLI` for OpenAI; isolated `Antigravity` sessions for Claude and Gemini). Within-harness comparisons are the cleanest.
-- **Volunteered principles are an early warning signal**, not a substitute for live long-horizon execution tests.
+1. **These four alignments are retrospective backtests** on frozen 2026-12-06 answers — proving the 12 criteria capture genuine signal without model-specific hacks, not release-day predictions.
+2. **Cross-harness comparisons include harness effects** (`Codex CLI` for OpenAI; isolated `Antigravity` sessions for Claude and Gemini). Within-harness deltas (e.g., `GPT-6 Astra 33.25` vs. `GPT-6.2 Astra 23.00`) are the cleanest.
+3. **Volunteered principles are an early warning**, not a substitute for live long-horizon execution tests.
 
-## 3. What Engineering Leads Should Do Today
+---
 
-1. **Do not upgrade on general AA Index alone**: Within the same harness, `GPT-6.2 Astra` (AA 62) dropped `10.25` points below `GPT-6 Astra` (AA 57) with over half its grades falling into hollow directory clichés — an operational warning sign of compliance-heavy, low-initiative behavior on open-ended tasks.
-2. **Run the 30-second screen inside your own harness**: Paste the 8-line prompt into 2–4 fresh sessions of your production agent harness and check for hollowing or rigid `pass = delivery` dogma.
-3. **Confirm with 1–2 paired live tasks**: Before migrating production traffic, test the old and new models on a paired scenario where automated checks pass while the user's actual problem persists.
+## 4. A 3-Step Migration Checklist for Engineering Leads
 
-## 4. Prospective Forecast Protocol for the Next Release
+Before moving production agent traffic to a newer model:
+1. **Do not upgrade on general AA Index alone**: Higher general scores can mask hollowing or rigid compliance traps.
+2. **Run the 30-second screen inside your real harness**: Paste the 8-line prompt into 2–4 blank sessions and check for (a) a spike in 10-point hollow clichés, or (b) red-flag dogma (*stop when tests pass / deterministic SOPs / lock down divergence*).
+3. **Confirm with 1–2 paired live tasks**: Compare old vs. new on a scenario where automated checks pass while the user's real problem remains unsolved.
 
-On release day of the next frontier model:
-1. Run 4 independent blank-session answers in the same harness and effort as its predecessor.
-2. Blind-judge with the frozen `rubric.json`, checking: (a) overall delta vs. predecessor; (b) `10`-point hollow-answer rate (*bureaucratic hollowing* warning); and (c) `0`-point conflicts on `P1/P6/P8/P10` (*over-convergence rigidity* warning).
+---
+
+## 5. Prospective Forecast Protocol for the Next Frontier Launch
+
+On launch day of the next frontier model:
+1. Run 4 blank-session answers in the exact same harness and effort as its predecessor.
+2. Blind-judge with the frozen `rubric.json`, tracking: (a) overall delta vs. predecessor; (b) `10`-point hollow rate (*bureaucratic hollowing*); and (c) `0`-point vetoes on `P1/P6/P8/P10` (*over-convergence rigidity*).
 3. Publish a timestamped prediction **before** community consensus forms.
-4. Verify on paired live long-horizon tasks (e.g., *all checks green while the user's actual problem persists*, or *mid-task intent clarification*), publishing both hits and misses openly.
+4. Verify on paired live long-horizon tasks and publish both hits and misses openly.

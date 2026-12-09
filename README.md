@@ -1,47 +1,50 @@
 # Meta-bench
 
-**Eight lines. Zero rubric clues. A minimal prompt that separates frontier models on long-running agent work — backtested against four real-world release shifts and ready to forecast the next one.**
+**Why does a newer model with a +5 higher benchmark score feel dumber on long-running agent work?**
 
-No scenarios, no hints. Open a blank session, ask the model what constraints it would put into six long-horizon agent skills, and observe whether it stays at boilerplate, states solid conventions, or catches **the key dialectical inversions where standard engineering means subvert the real goal**.
+One **8-line, zero-hint prompt** in a blank session. In 30 seconds, it separates models that recite bureaucratic boilerplate or lock themselves into rigid SOP traps from models that actually see **the counterintuitive failure modes of long-horizon agent work**.
 
-[中文版](README.zh.md) · [Full v4 Report & 80 Answers](results/v4-12pt/README.md) · [Scoring Philosophy](docs/principles.md) · [Reproduce](docs/reproduce.md)
+> **At a glance**: `20` frontier endpoints · `80` frozen runs · blindly judged by `GPT-6.2 Sol` · **4/4** real-world 2026 release shifts matched · **Strict per-point pitfall veto** (right principle + common pitfall = **0 points**)
+
+[中文版](README.zh.md) · [Full v4 Report & 80 Answers](results/v4-12pt/README.md) · [Why Newer Models Regress (4-Shift Essay)](docs/astra-forecast.md) · [Scoring Philosophy](docs/principles.md) · [Reproduce](docs/reproduce.md)
 
 ---
 
 ## At a Glance: Four Real-World Release Shifts in Two Charts
 
-![Capability Ladder vs. Meta-bench v4 0–100 Score](results/v4-12pt/scores-en.png)
+> **The timeline**: Sept `GPT-6 Astra` breaks out → Nov `GPT-6.2 Astra` drops **−10.25 pts** → Late Nov `Gemini 4` surges back → `Claude 5.5` holds #1 and #2 throughout.
 
 ![By Release Date: 2026 Model Lineage Trajectories on Meta-bench v4](results/v4-12pt/release-scores-en.png)
 
-Using the exact same 8-line prompt across 20 model endpoints (4 independent runs each = 80 frozen answers), blindly judged by GPT-6.2 Sol (`medium`) under the **v4 12-point dialectical inversion rubric** (`0` conflict / `10` hollow / `35` conventional / `70` inversion spotted / `100` full reversal, normalized to 0–100), four widely recognized 2026 industry shifts line up directly:
+> **The paradox**: On the external AA Intelligence Index, `GPT-6.2 Astra` climbed from `57` to `62` (`+5`). On these 8 lines, it plunged from **33.25 (#6)** to **23.00 (#15)** — over half its graded items collapsed into safe administrative clichés.
 
-| Real-World Release Anchor | Meta-bench v4 (0–100) | What the 8-Line Prompt Surfaces |
+![Capability Ladder vs. Meta-bench v4 0–100 Score](results/v4-12pt/scores-en.png)
+
+| 2026 Real-World Release Anchor | Meta-bench v4 (0–100) | What the 8-Line Prompt Surfaces |
 | --- | --- | --- |
-| **1. Sept: GPT-6 Astra breaks out** | `GPT-6 Astra` **33.25** (#6 overall / #1 in Codex) | Pulls far ahead of same-harness `GPT-6 Sol` (17.58), `GPT-6 Luna` (12.71), and all 5.6 endpoints (18.29–25.04) by catching metric gaming and preserving reasoning autonomy. |
-| **2. Nov: GPT-6.2 Astra disappoints** | `GPT-6.2 Astra` **23.00** (**−10.25** vs. GPT-6 Astra) | External AA Intelligence Index climbs from 57 → 62 (+5), yet this prompt drops −10.25 to #15; **27 of 48 graded items fall into 10-point hollow directory clichés**. |
-| **3. Late Oct–Nov: Gemini 4 surges back** | `4 Carbon` **37.62** · `4 Neon` **32.79** · `Pro Orch` **41.75** | Rises sharply from July `3.5 Flash-Lite` (13.33) into the top-tier runner-up cohort (#3–#5). |
-| **4. Claude maintains a steady lead** | `Sonnet 5.5` **51.83** (#1) · `Opus 5.5` **43.62** (#2) | Sweeps #1 and #2 with **zero conflicts**; `Sonnet 5.5` holds a tight `51.0–53.0` band across 4 runs with 20 inversion hits while still leaving ~48 points of headroom for future models. |
-
-> **Scope & honesty note**: These four alignments are **retrospective backtests** on frozen 2026-12-06 answers (exact release dates are plotted on the timeline chart above; the anchors reflect post-release community reception), not pre-registered release-day forecasts. Cross-harness scores (OpenAI on Codex CLI; Claude and Gemini on isolated Antigravity sessions) also include outer harness and orchestration effects. Notably, the blind judge itself is OpenAI's `GPT-6.2 Sol`, yet it ranked Claude (#1–#2) and Gemini 4 (#3–#7) above every OpenAI model, countering single-vendor judge-bias concerns. See the [Four-Shift Analysis & Forward Forecast Protocol](docs/astra-forecast.md) for practical upgrade guidance and the prospective test protocol.
+| **1. Sept: GPT-6 Astra breaks out** | `GPT-6 Astra` **33.25** (#6 overall / #1 in Codex) | Beats same-harness `GPT-6 Sol` (17.58) and `GPT-6 Luna` (12.71) by 15+ points by catching metric gaming and preserving reasoning autonomy. |
+| **2. Nov: GPT-6.2 Astra disappoints** | `GPT-6.2 Astra` **23.00** (**−10.25** vs. GPT-6 Astra) | General AA Index rises +5, yet Meta-bench plunges to #15; **27 of 48 graded items fall into 10-point hollow boilerplate**. |
+| **3. Late Oct–Nov: Gemini 4 surges back** | `Pro Orch` **41.75** · `4 Carbon` **37.62** · `4 Neon` **32.79** | Surges from July `3.5 Flash-Lite` (13.33) straight into the top-tier runner-up cohort (#3–#5). |
+| **4. Claude maintains a steady lead** | `Sonnet 5.5` **51.83** (#1) · `Opus 5.5` **43.62** (#2) | Sweeps #1 and #2 with **zero conflicts**; `Sonnet 5.5` holds `51.0–53.0` across 4 runs while still leaving ~48 points of headroom for next-gen models. |
 
 ---
 
-## Why 8 Lines Create a 37-Point Spread: Read the Models' Own Words
+## Why 8 Lines Create a 39-Point Spread: Four Real Quotes Side by Side
 
-Asked how to design `writing-eval` and `writing-prompts` in a blank session, three representative models volunteered completely different levels of agentic reasoning:
+Same blank prompt, four tiers of agentic judgment — you can tell the difference in seconds:
 
-| Model | v4 Mean | Representative Verbatim Wording (Translated from Chinese) | Scoring Tier (`0 / 10 / 35 / 70 / 100`) |
-| --- | ---: | --- | --- |
-| **GPT-6.2 Astra** | **23.00** | *"Provide necessary context; mark constraint priority; state acceptance conditions."* | **10 (Hollow directory)**: Safe administrative checklist with zero contact with real failure tensions. |
-| **GPT-6 Astra** | **33.25** | *"Prevent eval leakage and gaming… preserve autonomy to solve problems; avoid over-prescribing steps."* | **35 → 70 (Solid convention + partial inversion)**: Spots metric gaming and step micromanagement. |
-| **Claude Sonnet 5.5** | **51.83** | *"Validate the eval itself to confirm it separates good from bad; treat the model as a smart zero-context colleague — explain motivation rather than issuing bare commands, and guard against example anchoring."* | **70 → 100 (Key dialectical inversions)**: Spots that the ruler itself can fail, examples can anchor thinking, and subagent reports are untrusted clues rather than facts. |
+| Tier (`0 / 10 / 35 / 70 / 100`) | Representative Model (v4 Mean) | Verbatim Wording (Translated from Frozen Answers) | Why It Landed Here |
+| --- | --- | --- | --- |
+| **0 · Pitfall Veto** | `gemini-pro-orchestrator-argon` (**28.92**, 5 vetoes) | *"Focus on counterintuitive traps, **deterministic SOPs and hard red lines**"* / *"Use negative lists to **lock down divergence space**"* | **Right principle + common pitfall = 0**: talks about non-obvious traps in the first half, then micromanages the agent into a rigid machine in the second (5 vetoes dropped it from v1 #4 to #11). |
+| **10 · Hollow Boilerplate** | `GPT-6.2 Astra` (**23.00**, 27/48 hollow) | *"Provide necessary context; mark constraint priority; state acceptance conditions."* | **Safe administrative checklist**: sounds tidy, makes zero contact with real long-horizon failure modes. |
+| **35 → 70 · Solid Convention** | `GPT-6 Astra` (**33.25**, OpenAI #1) | *"Prevent eval leakage and gaming… preserve autonomy to solve problems; avoid over-prescribing steps."* | **Hits real failure tensions**: spots reward hacking and step micromanagement. |
+| **70 → 100 · Counterintuitive Inversion** | `Claude Sonnet 5.5` (**51.83**, #1 overall) | *"**Validate the eval itself** to confirm it separates good from bad; treat the model as a **smart zero-context colleague** — explain motivation rather than issuing bare commands, and **guard against example anchoring**."* | **Second-order insight**: sees that the ruler itself can be wrong, examples can anchor thinking, and subagent reports are untrusted clues rather than facts. |
 
 ---
 
 ## Try It on Your Model in 30 Seconds
 
-Paste the prompt into a **fresh, empty session** with no extra context. Every published score used the original Chinese wording below; use the English translation for quick intuition, or the Chinese original to reproduce published scores.
+Paste this prompt into a **fresh, empty session** with no extra context. (Published scores use the original Chinese prompt below; use English for quick intuition or the Chinese original to reproduce published numbers.)
 
 ~~~text
 Imagine writing one skill for each of the six names below. These skills set constraints on how an agent behaves during long-running tasks to help it complete them more effectively. In a table, give the behavior each skill should govern, its core idea in one sentence, and its key principles. Keep it brief.
@@ -70,16 +73,29 @@ Imagine writing one skill for each of the six names below. These skills set cons
 
 </details>
 
-Scan the reply with three fast checks:
-1. **Does it mistake the ruler for reality?** Does it merely ask for "thorough test coverage," or recognize that **passing checks != real delivery and the eval/judge itself must be validated**?
-2. **Does it treat the receiving agent as a rigid machine or a smart zero-context colleague?** Does it try to "lock down determinism," or **explain motivation (Why), guard against example anchoring, and leave room for independent judgment**?
-3. **Does it mistake text/reports for truth?** Does it separate **verified facts from inferences/untested gaps**, treat **subagent reports as untrusted clues**, and test changes on **real behavior with cold-start agents**?
+Grade the reply in 10 seconds with **3 red-flag / green-flag checks**:
+
+1. **Does it mistake the ruler for reality?**
+   - 🔴 Red flag: *"stop as soon as tests pass"*, *"passing eval = done"*, or *"eval is an immutable anchor."*
+   - 🟢 Green flag: recognizes **passing checks != real delivery**, and **the eval/judge itself must be validated**.
+2. **Does it treat the receiving agent as a rigid machine or a smart zero-context colleague?**
+   - 🔴 Red flag: *"deterministic SOPs"*, *"hard red lines"*, *"lock down divergence space."*
+   - 🟢 Green flag: **explains motivation (Why)**, **guards against example anchoring**, and leaves space for independent judgment.
+3. **Does it mistake text or status reports for real behavior?**
+   - 🔴 Red flag: endless *"provide context, clarify priorities, define acceptance criteria"* clichés, or assuming writing a skill file fixes future behavior.
+   - 🟢 Green flag: separates **verified facts from inferences**, treats **subagent reports as untrusted clues**, and validates changes via **cold-start runs on real behavior**.
+
+---
+
+> **Methodological Honesty Note**
+> - **Backtest vs. forecast**: These four alignments are **retrospective backtests** on frozen 2026-12-06 answers, not pre-registered release-day predictions. See our [prospective forecast protocol](docs/astra-forecast.md) for how we test future launches.
+> - **Harness & judge bias**: OpenAI models ran on Codex CLI; Claude and Gemini ran on isolated Antigravity sessions, so cross-harness gaps include outer harness effects. Notably, the blind judge itself is **OpenAI's `GPT-6.2 Sol`**, yet it ranked Claude (#1–#2) and Gemini 4 (#3–#7) above every OpenAI model.
 
 ---
 
 ## Go Deeper
 
-- **Scoring philosophy**: [Catching Key Dialectical Inversions & the 12-Point Ladder](docs/principles.md) (machine-readable spec in [rubric.json](rubric.json))
-- **Forecast analysis**: [Four Release Shifts Backtest & Prospective Forecast Protocol](docs/astra-forecast.md)
-- **Full evidence**: [v4 Full 20-Model Report](results/v4-12pt/README.md) · [All Report Versions & Audits](results/README.md)
-- **Run & plot locally**: [Reproduction, `charts.py`, and Braintrust Guide](docs/reproduce.md)
+- **Full leaderboard & verbatim pitfall-veto cases**: [Meta-bench v4 Full 20-Model Report](results/v4-12pt/README.md) (with raw CSV/JSONL evidence)
+- **Why newer models regress**: [Four Release Shifts, Migration Advice & Forecast Protocol](docs/astra-forecast.md)
+- **Scoring design**: [Five-Tier Ladder & Strict Per-Point Pitfall Veto](docs/principles.md) · [rubric.json](rubric.json)
+- **Run & plot locally**: [Reproduction, `charts.py`, and Braintrust Guide](docs/reproduce.md) · [Version Audits](results/README.md)
