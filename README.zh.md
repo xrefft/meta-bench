@@ -81,5 +81,5 @@
 
 - **完整榜单与 14 条一票否决实录**：[Meta-bench v4 完整二十模型报告](results/v4-12pt/README.zh.md)（含 CSV/JSONL 原始盲评证据）
 - **为什么新模型跑分涨了反变傻**：[四次口碑拐点分析、升级建议与前瞻预测协议](docs/astra-forecast.zh.md)
-- **计分逻辑与 12 个评分点**：[评分原理：五档阶梯与单点一票否决](docs/principles.zh.md) · [机器可读标准 rubric.json](rubric.json)
+- **计分逻辑、四重不变量与准入门禁**：[评分原理与四重不变量](docs/principles.zh.md) · [评分点挖掘与自动化准入门禁规范](docs/admission-gate.zh.md) · [机器可读标准 rubric.json](rubric.json)
 - **自己跑新模型或重绘双图**：[本地复现、`charts.py` 出图与 Braintrust 指南](docs/reproduce.zh.md) · [历史版本审计](results/README.zh.md)

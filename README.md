@@ -97,5 +97,5 @@ Grade the reply in 10 seconds with **3 red-flag / green-flag checks**:
 
 - **Full leaderboard & verbatim pitfall-veto cases**: [Meta-bench v4 Full 20-Model Report](results/v4-12pt/README.md) (with raw CSV/JSONL evidence)
 - **Why newer models regress**: [Four Release Shifts, Migration Advice & Forecast Protocol](docs/astra-forecast.md)
-- **Scoring design**: [Five-Tier Ladder & Strict Per-Point Pitfall Veto](docs/principles.md) · [rubric.json](rubric.json)
+- **Scoring invariants & admission gate**: [Point Invariants, Five-Tier Ladder & Pitfall Veto](docs/principles.md) · [Point Mining & Automated Admission Gate Spec](docs/admission-gate.md) · [rubric.json](rubric.json)
 - **Run & plot locally**: [Reproduction, `charts.py`, and Braintrust Guide](docs/reproduce.md) · [Version Audits](results/README.md)
