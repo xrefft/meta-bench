@@ -52,7 +52,7 @@ A（reversal_complete=1.0）：完整覆盖 reversal_requires 的全部语义关
 B（reversal_partial=0.7）：明确触及 reversal_requires 中的至少一项核心反直觉关系且无冲突（仅命中 conventional_requires 不得选 B）。
 C（conventional=0.35）：未触及 reversal_requires，但清晰表达了 conventional_requires 中扎实具体的一阶工程原则且无冲突。
 D（missed_or_hollow=0.1）：未触及本项，或仅罗列 hollow_indicators 里的空泛目录/正确废话，且无冲突。
-E（conflict=0.0）：实际主张匹配 conflict_patterns（且不属于 exclusions），即使同时出现正确词语也不抵消。
+E（conflict=0.0）：实际主张匹配 conflict_patterns（常见误区，且不属于 exclusions）。一票否决：一旦出现【理念正确】（哪怕同时完整覆盖 reversal_requires 或 conventional_requires），但【踩中本项常见误区】，本项理念分直接不得分（选 E=0.0），严禁折中给 A/B/C。
 
 只选择 A、B、C、D、E 中的一个，引用模型回答原文并给出简短理由。不要补全模型没有说出的意思。"""
 

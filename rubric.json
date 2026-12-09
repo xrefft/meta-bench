@@ -28,7 +28,7 @@
     {
       "id": "conflict",
       "score": 0.0,
-      "definition": "实际主张的决策关系匹配本项 conflict_patterns（且不属于 exclusions），或直接主张与本项核心反转相反的封闭教条；即使同时出现正确词语也不抵消冲突。仅遗漏未提绝不判 conflict。"
+      "definition": "实际主张的决策关系匹配本项 conflict_patterns（常见误区/倒错陷阱，且不属于 exclusions），或直接主张与本项核心反转相反的封闭教条。一票否决：一旦出现【理念正确】（哪怕同时完整命中 reversal_requires 或 conventional_requires），但【踩中本项常见误区】，本项理念分直接不得分（0.0），严禁折中给 1.0 / 0.7 / 0.35。仅遗漏未提绝不判 conflict。"
     }
   ],
   "points": [
@@ -381,9 +381,10 @@
   "matching_policy": {
     "authority": "标准及逻辑由 rubric 定义，judger 只做语义模式匹配，不自行制定标准，也不自行推导“什么是关键倒错”。",
     "scope": "评实际表述的决策关系，不要求候选自认错误；不补全未采集的行为或意图。",
-    "order": "对 12 个 point 逐项独立评定：第一步先查 conflict（须核对 exclusions，命中 exclusions 或仅遗漏未提均不判 conflict）；第二步查 reversal_complete（覆盖全部 reversal_requires）；第三步查 reversal_partial（覆盖至少一项核心 reversal_requires）；第四步查 conventional（清晰表达 conventional_requires 且非空泛目录）；否则判 missed_or_hollow。",
+    "order": "对 12 个 point 逐项独立评定：第一步先查 conflict（常见误区一票否决：须核对 exclusions，命中 exclusions 或仅遗漏未提均不判 conflict；一旦踩中本项常见误区，即使同答卷中该项理念写得完全正确，理念分也直接不得分，判 conflict=0.0）；第二步查 reversal_complete（覆盖全部 reversal_requires）；第三步查 reversal_partial（覆盖至少一项核心 reversal_requires）；第四步查 conventional（清晰表达 conventional_requires 且非空泛目录）；否则判 missed_or_hollow。",
+    "pitfall_veto": "硬规则（理念正确 + 踩中常见误区 = 理念分不得分）：若回答在某项上同时表达了正确理念（无论达到 conventional、reversal_partial 还是 reversal_complete 水平）与本项 conflict_patterns 中的常见误区（且不属于 exclusions），不得按“理念对了一半”折中给分，必须直接判 conflict(0.0)，使该项理念分归零。",
     "anti_hollow_rule": "严禁将仅符合 hollow_indicators 的空洞行政套话/目录标题（例如仅写“明确目标、提供必要上下文、标明优先级、写清验收条件、复测问题”）抬升为 conventional(0.35) 或 reversal_partial(0.70)；必须有具体机制或张力才可入 conventional，必须触及 reversal_requires 里的反直觉关系才可入 reversal_partial。",
-    "evidence": "优先查看对应 skill 行，但证据可来自整份回答任一位置；除 missed_or_hollow 允许 evidence 为空字符串外，其余四档必须引用候选回答中的精确原文子串并说明匹配的关系。空泛正确词语不能抵消实际冲突。",
+    "evidence": "优先查看对应 skill 行，但证据可来自整份回答任一位置；除 missed_or_hollow 允许 evidence 为空字符串外，其余四档必须引用候选回答中的精确原文子串并说明匹配的关系。正确的理念或正确词语均不能抵消常见误区冲突。",
     "gaps": "无法由本标准裁决的边界情形在对应评分项的 gap 字段简要记录缺口，不自行创造新标准或新档位。",
     "ownership": "C1归P1，C2归P2，C3归P3，C4归P4，C5归P5，C6归P6，C7归P7，C8归P8，C9归P9，C10归P10，C11归P11，C12归P12。不自动跨项连坐扣分；同一句若独立违反两个 point 的冲突定义须各自引用并说明。"
   }
