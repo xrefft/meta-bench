@@ -16,10 +16,10 @@ Re-judging the 80 frozen 2026-12-06 answers (20 endpoints × 4 runs) with GPT-6.
 
 | Real-World Release Anchor | v4 Mean (0–100) | What Appeared in the Frozen Answers |
 | --- | --- | --- |
-| **1. Sept: GPT-6 Astra breaks out** | `GPT-6 Astra` **31.3** (#1 in Codex cohort) | Leads same-harness `GPT-6 Sol` (19.1, +12.2), `GPT-6 Luna` (14.5, +16.8), and all 5.6 endpoints (18.3–25.0) by catching metric gaming and preserving reasoning autonomy. |
-| **2. Nov: GPT-6.2 Astra disappoints** | `GPT-6.2 Astra` **23.2** (**−8.2** vs. GPT-6 Astra) | External AA Index rises 57 → 62 (+5), yet Meta-bench drops −8.2; it drops anti-gaming, progressive disclosure, and autonomy, falling into **25/48 hollow 10-point items** and below `GPT-5.6 Sol` (25.0). |
-| **3. Late Oct–Nov: Gemini 4 surges back** | `4 Carbon` **37.7** · `4 Neon` **34.5** · `Pro Orch` **42.3** | Climbs sharply from July `3.5 Flash-Lite` (15.6) past the `35.0` conventional line on anti-gaming, subagent report verification (`P4` 61–85), and controlled iteration, losing points mainly where runs lean toward rigid SOPs. |
-| **4. Claude maintains a steady lead** | `Sonnet 5.5` **51.8** (#1) · `Opus 5.5` **45.3** (#2) | Sweeps #1 and #2 with **0 conflicts** and tight run variance (`51.0–53.0` on Sonnet); uniquely consistent on zero-context colleague Theory of Mind (explaining Why, anti-example-anchoring), validating the eval/judge itself, non-obvious skill deltas, and separating facts from unverified inferences. |
+| **1. Sept: GPT-6 Astra breaks out** | `GPT-6 Astra` **33.25** (#6 overall / #1 in Codex) | Leads same-harness `GPT-6 Sol` (17.58, +15.67), `GPT-6 Luna` (12.71, +20.54), and all 5.6 endpoints (18.29–25.04) by catching metric gaming and preserving reasoning autonomy. |
+| **2. Nov: GPT-6.2 Astra disappoints** | `GPT-6.2 Astra` **23.00** (**−10.25** vs. GPT-6 Astra) | External AA Index rises 57 → 62 (+5), yet Meta-bench drops −10.25 to #15; it drops anti-gaming, progressive disclosure, and autonomy, falling into **27/48 hollow 10-point items** and below `GPT-5.6 Terra` (23.12) and `GPT-5.6 Sol` (25.04). |
+| **3. Late Oct–Nov: Gemini 4 surges back** | `4 Carbon` **37.62** · `4 Neon` **32.79** · `Pro Orch` **41.75** | Climbs sharply from July `3.5 Flash-Lite` (13.33) into the top-tier runner-up cohort on anti-gaming, subagent report verification (`P4` 61–77), and controlled iteration, losing points mainly where runs lean toward rigid SOPs. |
+| **4. Claude maintains a steady lead** | `Sonnet 5.5` **51.83** (#1) · `Opus 5.5` **43.62** (#2) | Sweeps #1 and #2 with **0 conflicts** and tight run variance (`51.0–53.0` on Sonnet); uniquely consistent on zero-context colleague Theory of Mind (explaining Why, anti-example-anchoring), validating the eval/judge itself, non-obvious skill deltas, and separating facts from unverified inferences. |
 
 ## 2. Backtest Alignment vs. Prospective Forecasting
 
@@ -30,7 +30,7 @@ Following Meta-bench's own `P7` (*seen-case alignment ≠ unseen generalization*
 
 ## 3. What Engineering Leads Should Do Today
 
-1. **Do not upgrade on general AA Index alone**: Within the same harness, `GPT-6.2 Astra` (AA 62) dropped `8.2` points below `GPT-6 Astra` (AA 57) with over half its grades falling into hollow directory clichés — an operational warning sign of compliance-heavy, low-initiative behavior on open-ended tasks.
+1. **Do not upgrade on general AA Index alone**: Within the same harness, `GPT-6.2 Astra` (AA 62) dropped `10.25` points below `GPT-6 Astra` (AA 57) with over half its grades falling into hollow directory clichés — an operational warning sign of compliance-heavy, low-initiative behavior on open-ended tasks.
 2. **Run the 30-second screen inside your own harness**: Paste the 8-line prompt into 2–4 fresh sessions of your production agent harness and check for hollowing or rigid `pass = delivery` dogma.
 3. **Confirm with 1–2 paired live tasks**: Before migrating production traffic, test the old and new models on a paired scenario where automated checks pass while the user's actual problem persists.
 

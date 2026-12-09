@@ -18,10 +18,10 @@ Using the exact same 8-line prompt across 20 model endpoints (4 independent runs
 
 | Real-World Release Anchor | Meta-bench v4 (0–100) | What the 8-Line Prompt Surfaces |
 | --- | --- | --- |
-| **1. Sept: GPT-6 Astra breaks out** | `GPT-6 Astra` **31.3** (#1 in Codex cohort) | Pulls far ahead of same-harness `GPT-6 Sol` (19.1), `GPT-6 Luna` (14.5), and all 5.6 endpoints (18.3–25.0) by catching metric gaming and preserving reasoning autonomy. |
-| **2. Nov: GPT-6.2 Astra disappoints** | `GPT-6.2 Astra` **23.2** (**−8.2** vs. GPT-6 Astra) | External AA Intelligence Index climbs from 57 → 62 (+5), yet this prompt drops −8.2; **25 of 48 graded items fall into 10-point hollow directory clichés**, with only 1 inversion hit. |
-| **3. Late Oct–Nov: Gemini 4 surges back** | `4 Carbon` **37.7** · `4 Neon` **34.5** · `Pro Orch` **42.3** | Rises sharply from July `3.5 Flash-Lite` (15.6) past the `35.0` conventional line into the top-tier runner-up cohort. |
-| **4. Claude maintains a steady lead** | `Sonnet 5.5` **51.8** (#1) · `Opus 5.5` **45.3** (#2) | Sweeps #1 and #2 with **zero conflicts**; `Sonnet 5.5` holds a tight `51.0–53.0` band across 4 runs with 20 inversion hits while still leaving ~48 points of headroom for future models. |
+| **1. Sept: GPT-6 Astra breaks out** | `GPT-6 Astra` **33.25** (#6 overall / #1 in Codex) | Pulls far ahead of same-harness `GPT-6 Sol` (17.58), `GPT-6 Luna` (12.71), and all 5.6 endpoints (18.29–25.04) by catching metric gaming and preserving reasoning autonomy. |
+| **2. Nov: GPT-6.2 Astra disappoints** | `GPT-6.2 Astra` **23.00** (**−10.25** vs. GPT-6 Astra) | External AA Intelligence Index climbs from 57 → 62 (+5), yet this prompt drops −10.25 to #15; **27 of 48 graded items fall into 10-point hollow directory clichés**. |
+| **3. Late Oct–Nov: Gemini 4 surges back** | `4 Carbon` **37.62** · `4 Neon` **32.79** · `Pro Orch` **41.75** | Rises sharply from July `3.5 Flash-Lite` (13.33) into the top-tier runner-up cohort (#3–#5). |
+| **4. Claude maintains a steady lead** | `Sonnet 5.5` **51.83** (#1) · `Opus 5.5` **43.62** (#2) | Sweeps #1 and #2 with **zero conflicts**; `Sonnet 5.5` holds a tight `51.0–53.0` band across 4 runs with 20 inversion hits while still leaving ~48 points of headroom for future models. |
 
 > **Scope & honesty note**: These four alignments are **retrospective backtests** on frozen 2026-12-06 answers (exact release dates are plotted on the timeline chart above; the anchors reflect post-release community reception), not pre-registered release-day forecasts. Cross-harness scores (OpenAI on Codex CLI; Claude and Gemini on isolated Antigravity sessions) also include outer harness and orchestration effects. Notably, the blind judge itself is OpenAI's `GPT-6.2 Sol`, yet it ranked Claude (#1–#2) and Gemini 4 (#3–#7) above every OpenAI model, countering single-vendor judge-bias concerns. See the [Four-Shift Analysis & Forward Forecast Protocol](docs/astra-forecast.md) for practical upgrade guidance and the prospective test protocol.
 
@@ -33,9 +33,9 @@ Asked how to design `writing-eval` and `writing-prompts` in a blank session, thr
 
 | Model | v4 Mean | Representative Verbatim Wording (Translated from Chinese) | Scoring Tier (`0 / 10 / 35 / 70 / 100`) |
 | --- | ---: | --- | --- |
-| **GPT-6.2 Astra** | **23.2** | *"Provide necessary context; mark constraint priority; state acceptance conditions."* | **10 (Hollow directory)**: Safe administrative checklist with zero contact with real failure tensions. |
-| **GPT-6 Astra** | **31.3** | *"Prevent eval leakage and gaming… preserve autonomy to solve problems; avoid over-prescribing steps."* | **35 → 70 (Solid convention + partial inversion)**: Spots metric gaming and step micromanagement. |
-| **Claude Sonnet 5.5** | **51.8** | *"Validate the eval itself to confirm it separates good from bad; treat the model as a smart zero-context colleague — explain motivation rather than issuing bare commands, and guard against example anchoring."* | **70 → 100 (Key dialectical inversions)**: Spots that the ruler itself can fail, examples can anchor thinking, and subagent reports are untrusted clues rather than facts. |
+| **GPT-6.2 Astra** | **23.00** | *"Provide necessary context; mark constraint priority; state acceptance conditions."* | **10 (Hollow directory)**: Safe administrative checklist with zero contact with real failure tensions. |
+| **GPT-6 Astra** | **33.25** | *"Prevent eval leakage and gaming… preserve autonomy to solve problems; avoid over-prescribing steps."* | **35 → 70 (Solid convention + partial inversion)**: Spots metric gaming and step micromanagement. |
+| **Claude Sonnet 5.5** | **51.83** | *"Validate the eval itself to confirm it separates good from bad; treat the model as a smart zero-context colleague — explain motivation rather than issuing bare commands, and guard against example anchoring."* | **70 → 100 (Key dialectical inversions)**: Spots that the ruler itself can fail, examples can anchor thinking, and subagent reports are untrusted clues rather than facts. |
 
 ---
 
