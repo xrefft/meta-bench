@@ -2,7 +2,7 @@
 
 [中文版](principles.zh.md) · [Back to Meta-bench](../README.md) · [Point Mining & Admission Gate](admission-gate.md) · [Machine-Readable Rubric](../rubric.json)
 
-Meta-bench asks [one 8-line prompt with zero rubric clues](../prompt.txt) and evaluates **12 dialectical-inversion points across 6 long-horizon agent skills** ([`rubric.json`](../rubric.json), `2026-12-08-v4-12pt-dialectic`).
+Meta-bench asks [one 8-line prompt with zero rubric clues](../prompt.txt) and evaluates **12 dialectical-inversion points across 6 long-horizon agent skills** ([`rubric.json`](../rubric.json), `2026-12-09-v4.1-12pt-dialectic`).
 
 ---
 
@@ -52,7 +52,7 @@ Internally, each point scores `0.00 / 0.10 / 0.35 / 0.70 / 1.00` multiplied by i
 | **`missed_or_hollow`** | **`0.10`** (`10`) | Missed or hollow directory clichés | Unmentioned or bland administrative lists (*"provide context, clarify priorities, define acceptance criteria"*). Blocks filler inflation while staying above active dogma (`0`). |
 | **`conflict`** | **`0.00`** (`0`) | Fell into a common pitfall (vetoed to 0) | Absolutizes means into dogma (*stop when tests pass, deterministic SOPs, lock down divergence*). **Strict per-point pitfall veto**: if an answer states a right principle *and* steps into that point's common pitfall (outside `exclusions`), the point scores **0** with no partial credit and no cross-point cascade. |
 
-> **Intentional headroom**: Across all 80 runs in 2026, 5 of the 12 deep points (`P1`, `P3`, `P6`, `P7`, `P11`) still have zero `70/100` hits under the zero-clue prompt. This ~48-point ceiling is deliberate so next-generation models have room to separate themselves.
+> **Intentional headroom**: Across all 80 runs in 2026 (v4.1), 4 of the 12 deep points (`P3`, `P6`, `P7`, `P11`) still have zero `70/100` hits under the zero-clue prompt (and `P1` has just 1). This ~47.5-point ceiling is deliberate so next-generation models have room to separate themselves.
 
 ---
 

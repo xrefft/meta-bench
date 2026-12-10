@@ -191,7 +191,7 @@ def cmd_check_rubric(args):
     seen_pids = set()
     seen_cids = set()
     for point in points:
-        errors.extend(validate_point_object(point, min_exclusions=1))
+        errors.extend(validate_point_object(point, min_exclusions=2))
         pid = point.get("id")
         if pid in seen_pids:
             errors.append(f"duplicate point id: {pid}")

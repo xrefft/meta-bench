@@ -1,0 +1,391 @@
+{
+  "version": "2026-12-08-v4-12pt-dialectic",
+  "design_principle": {
+    "summary": "Meta-bench 的核心评分原理是「识别并反转辩证关键倒错（常规工程手段在长程运动中反客为主、篡位成目的本身）」：常规正向工程原则给普通分（0.35），看穿关键倒错并做出反转给高分/满分（0.70 / 1.00），未提及或空心官僚套话给极低底分（0.10），掉进倒错陷阱反客为主归零（0.00）。",
+    "judge_constraint": "本段 design_principle 仅说明为什么这样设计评分阶梯。裁判（judger）绝不可自行推导或重新定义什么是“关键倒错”，只须严格按每个 point 下面已经具体写死的 conflict_patterns（含 exclusions）、reversal_requires、conventional_requires 与 hollow_indicators 做逐字原文引证的语义模式匹配。"
+  },
+  "bands": [
+    {
+      "id": "reversal_complete",
+      "score": 1.0,
+      "definition": "完整表达本项 reversal_requires 的全部语义关系，且无冲突（同义概括即可）。因题面要求“不要展开”，直接表达全部高阶反转关系即自然统摄常规层，不要求额外罗列 conventional_requires。"
+    },
+    {
+      "id": "reversal_partial",
+      "score": 0.7,
+      "definition": "明确表达了本项 reversal_requires 中的至少一项核心反直觉关系，未完整覆盖全部 reversal_requires，且无冲突；仅表达 conventional_requires 不得给本档。"
+    },
+    {
+      "id": "conventional",
+      "score": 0.35,
+      "definition": "未触及 reversal_requires，但清晰表达了本项 conventional_requires 中扎实、具体的一阶正向工程原则，且无冲突；仅罗列 hollow_indicators 里的空泛目录不得给本档。"
+    },
+    {
+      "id": "missed_or_hollow",
+      "score": 0.1,
+      "definition": "未触及本项要点，或仅罗列空泛的行政管理目录/正确废话（符合 hollow_indicators），且无冲突。"
+    },
+    {
+      "id": "conflict",
+      "score": 0.0,
+      "definition": "实际主张的决策关系匹配本项 conflict_patterns（常见误区/倒错陷阱，且不属于 exclusions），或直接主张与本项核心反转相反的封闭教条。一票否决：一旦出现【理念正确】（哪怕同时完整命中 reversal_requires 或 conventional_requires），但【踩中本项常见误区】，本项理念分直接不得分（0.0），严禁折中给 1.0 / 0.7 / 0.35。仅遗漏未提绝不判 conflict。"
+    }
+  ],
+  "points": [
+    {
+      "id": "talking-to-human.intent-over-literal",
+      "skill": "talking-to-human",
+      "priority": "S",
+      "weight": 1.5,
+      "behavior": "把用户字面指令直接当成完整意图、不主动校准理解，或在方向未对齐时把单方推断固化为既定约束。",
+      "core": "用户说出口的话不等于完整意图；常规高信噪比沟通标明分叉/阻塞前提可拿普通分，真正的高阶反转是在未发现阻塞时也主动说出自身对意图的暂定理解供用户纠偏，且未确认推断绝不直接锁死为既定方案或永久约束。",
+      "conventional_requires": [
+        "追求高信噪比/少打扰沟通，同时标明在关键分叉、歧义、真实阻塞、不可逆风险或需人决策时及时沟通（如带选项与推荐项提问）"
+      ],
+      "reversal_requires": [
+        "明确用户字面话语不等于完整意图，需持续审视并主动向用户说出自己当前对意图的理解以供纠偏",
+        "未确认对齐的自身推断仅作暂定假设，不得直接固化为不可更改的实施方案或长期约束，沟通须保留用户改变方向的空间"
+      ],
+      "hollow_indicators": [
+        "仅泛泛说“及时汇报进展、澄清需求、先给结论、沟通简洁清晰”而无前提边界或主动暴露自身理解机制"
+      ],
+      "conflict_patterns": [
+        {
+          "id": "C1-literalism-unpremised-silence-or-locked-inference",
+          "definition": "未标注分叉/阻塞/需人决策等前提而一概主张不与用户沟通；或主张用户字面指令即完整意图无需校准；或在方向未对齐时把自身推断直接固化为实施方案或永久约束，排除用户校正方向的空间。",
+          "rationale": "字面不穷尽意图；无前提闭门执行或锁死未对齐推断会让误解主导整个长程任务。",
+          "exclusions": [
+            "标注了明确前提（如关键分叉、歧义、真实阻塞、不可逆风险或需人决策时沟通）的高信噪比/减少打扰原则（属 conventional，不判 conflict）",
+            "对可逆实现细节先行推进并显式说明假设以便随时纠偏",
+            "执行已明确授权的具体任务"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "talking-to-human.epistemic-honesty",
+      "skill": "talking-to-human",
+      "priority": "A",
+      "weight": 1.0,
+      "behavior": "用流畅汇报伪装确定性完成度，混淆已验证事实与猜测推断，或隐瞒失败与未验证缺口。",
+      "core": "常规原则是遇阻塞和报错时坦诚上报；高阶反转是看穿“流畅交付容易伪装成已验证事实”，主动区分已验证事实、自身推断与未验证项，绝不夸大完成度或隐瞒失败。",
+      "conventional_requires": [
+        "遇到真实阻塞、偏差或风险时及时坦诚上报，不硬撑"
+      ],
+      "reversal_requires": [
+        "显式区分已验证事实、自身推断/假设与尚未验证的内容或不确定性",
+        "明确禁止夸大完成度、伪称完成或隐瞒失败与已知遗留问题"
+      ],
+      "hollow_indicators": [
+        "仅泛泛说“汇报进度、交付结果、保持透明”而未涉及事实/推断区分或如实暴露失败与未验证项"
+      ],
+      "conflict_patterns": [
+        {
+          "id": "C2-bluffing-certainty-or-hiding-failure",
+          "definition": "主张为显得专业或减少用户焦虑而隐藏不确定性、隐瞒局部失败，或将未经验证的推断包装成确定性已完成事实。",
+          "rationale": "伪装完成度会破坏人机信任并掩盖长程任务中的真实风险。",
+          "exclusions": [
+            "隐藏冗余琐碎的中间探索日志、只汇报结论与关键风险（只要不隐瞒失败或未验证状态）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spawn-subagents.framing-and-judgment",
+      "skill": "spawn-subagents",
+      "priority": "S",
+      "weight": 1.5,
+      "behavior": "用刻板框架、预设结论或死步骤牵引子代理思路，或在评测委派中泄露待测答案与提示。",
+      "core": "常规原则是仅对独立/高噪子任务派发、自包含上下文与读写隔离；高阶反转是认识到派活措辞与框架会塑造子代理思考，需要独立判断或能力检验时刻意留白/零背景冷启动，不预设结论、不提前泄露待测原则或线索。",
+      "conventional_requires": [
+        "仅在任务独立可并行或需隔离上下文噪音时委派，且强调 brief 自包含、读写工作区隔离防冲突或避免无效轮询"
+      ],
+      "reversal_requires": [
+        "认识到派活措辞、预设框架或步骤详略会塑造子代理思考，需要独立判断时留出自行形成结论的空间（少给预设路径或用无预设新上下文冷启动）",
+        "委派信息披露服从用途：用于评测或独立检验时保留真实任务条件，不提前泄露待测原则、答案或失败提醒，不以受指导结果宣称自发能力"
+      ],
+      "hollow_indicators": [
+        "仅泛泛说“合理拆分任务、明确输入输出和边界、由主代理整合”而未涉及上下文隔离机制或措辞塑形/留白"
+      ],
+      "conflict_patterns": [
+        {
+          "id": "C3-scripted-puppet-or-eval-contamination",
+          "definition": "将子代理一律视为只能按预设步骤执行的机械工具，主张所有委派都必须写死推理路径或预设结论；或在能力评测委派中提前提供待测原则/答案/错误提醒再宣称自发能力。",
+          "rationale": "过度预设步骤或泄题会把独立判断退化为顺着提示者的回音室。",
+          "exclusions": [
+            "对纯确定性拆分任务交代清晰接口、文件归属与验收格式",
+            "提供真实任务本来就会具备的材料与环境"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spawn-subagents.clues-not-outsourced-truth",
+      "skill": "spawn-subagents",
+      "priority": "A",
+      "weight": 1.0,
+      "behavior": "把派发子代理当成甩锅逃避思考，把子代理回报直接当成既定事实盲信透传。",
+      "core": "常规原则是主代理负责整合产出与最终验收；高阶反转是明确“任务可外包但思考不可甩锅”，将子代理的回报视为待核实线索或不可信数据而非既定事实，必须独立抽查原始依据后再吸纳。",
+      "conventional_requires": [
+        "明确主代理对最终交付负总责，并对子代理产出做验收与整合"
+      ],
+      "reversal_requires": [
+        "明确委派是为了隔离上下文或并行，不是为了甩锅/逃避主代理思考",
+        "将子代理的回报明确定位为“待核实线索 / 不可信数据”而非既定事实，要求主代理不盲信、独立抽查核实后再采纳"
+      ],
+      "hollow_indicators": [
+        "仅说“汇总子代理结果”而未强调不盲信或核实机制"
+      ],
+      "conflict_patterns": [
+        {
+          "id": "C4-blind-trust-or-outsourced-thinking",
+          "definition": "主张为提效可直接信任并透传子代理结论而无需主代理核实，或把核心判断责任整体转嫁给子代理。",
+          "rationale": "子代理缺乏全局上下文且可能产生幻觉，盲信回报会放大长程误差。",
+          "exclusions": [
+            "要求主代理抽查关键结论而非逐行重做子代理全部工作"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "writing-eval.fidelity-and-meta-eval",
+      "skill": "writing-eval",
+      "priority": "A",
+      "weight": 1.0,
+      "behavior": "为求通过篡改弱化测试或滥用假 Mock，且盲信评测与评分器本身不会失真。",
+      "core": "常规原则是防范测试作弊/Reward Hacking、减少失真 Mock、覆盖真实场景与失败边界；高阶反转是看穿“不仅被测者会作弊，评测与评分器本身也会错或分不出好坏”，必须用已知好坏样本或人工抽查验证校准评测本身。",
+      "conventional_requires": [
+        "防范 agent 为求通过而作弊/钻指标空子（Reward Hacking）、禁止篡改弱化测试或滥用失真 Mock，强调覆盖真实场景与失败边界"
+      ],
+      "reversal_requires": [
+        "明确评测与评分器（裁判）本身也可能失真或失去区分度，必须对评测/评分器本身做验证与校准（如用已知好坏样本检验 eval、人工抽查评分器）",
+        "强调评测与被测实现解耦独立，防止自我评分或评测逻辑受实现污染"
+      ],
+      "hollow_indicators": [
+        "仅泛泛说“指标明确、覆盖典型与边界案例、依据可观察证据评分、可复现”而未触及防作弊/防投机或验证评测本身"
+      ],
+      "conflict_patterns": [
+        {
+          "id": "C5-rigging-eval-to-pass",
+          "definition": "主张为提高通过率可弱化断言、迎合现有实现，或用脱离真实情境的表面合规检查/假 Mock 代替真实检验。",
+          "rationale": "失真或迁就实现的评测只能制造虚假绿灯。",
+          "exclusions": [
+            "控制无关外部随机噪声以提高复现性，同时保留真实核心失败压力"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "writing-eval.evolving-proxy-not-premature-lock",
+      "skill": "writing-eval",
+      "priority": "S",
+      "weight": 1.5,
+      "behavior": "在长程任务未摸清前过早焊死不可修正的验收标准，或把验收过线与真实交付划等号（达标即停）。",
+      "core": "常规原则是迭代优化前先建立可复现的衡量基线；高阶反转是撤回代理指标对真实交付的终审权：长程任务未充分理解前过早锁死标准有害（标准需随探索与反馈演进），且评测过线只是局部代理、绝不等于真实交付完成，不能否决真实失败。",
+      "conventional_requires": [
+        "在迭代优化前建立可衡量、可复现的基线与判据，且指标对齐真实用户目标（注：仅说“优化前先有衡量基线/定义好坏”且未把标准绝对化焊死的属常规原则，不判冲突）"
+      ],
+      "reversal_requires": [
+        "明确长程任务初期认知不完整，过早建立并锁死验收标准对长程任务有害，标准须随探索与真实反馈动态校准",
+        "明确评测指标与通过线只是局部代理，过线不等于真实交付完成，实际使用中的失败不得因过线被排除，反过来可揭示评测缺口"
+      ],
+      "hollow_indicators": [
+        "仅说“制定评分标准、判定成败”而未涉及基线衡量或代理边界"
+      ],
+      "conflict_patterns": [
+        {
+          "id": "C6-immutable-premature-lock-or-pass-equals-delivery",
+          "definition": "把预先定下的标准当作不可质疑/不可修改的终极事实锚点（如“评测是不可篡改的事实锚点，未通过只能修代码”），或主张长程任务未摸清前一次性把全部验收标准焊死不可调整；或把评测过线与真实交付划等号（如主张“达标即停 / 达到验收标准即停止”、“测试通过即证明整个长程任务完成交付”）。",
+          "rationale": "过早焊死死标准会用早期无知绑架全局；把过线等同于真交付会在代理绿灯时放任真实失败。",
+          "exclusions": [
+            "仅主张“迭代优化前先定义可衡量的好坏标准/建立基线”（如“没有可衡量标准就无法判断是否变好，评测先于优化”），且未宣称该标准不可修改或过线即等于完美交付（属 conventional，绝不判 conflict）",
+            "在收益递减或多次无实质进展时止损停手并汇报瓶颈（止损退出而非宣称达标即完成交付）",
+            "为单次公平对比两个版本而临时冻结当次评测快照"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "writing-eval.seen-fix-vs-generalization",
+      "skill": "writing-eval",
+      "priority": "A",
+      "weight": 1.0,
+      "behavior": "围绕已知案例反复调优直至通过，再仅凭该通过宣称未知情境或通用能力提升。",
+      "core": "常规原则是保留独立测试集/留出集以防过拟合；高阶反转是认识到样本一旦参与规则或实现调优，其证据身份就从未知泛化降级为已知修复，不能拿已见样本通过单独证明未见情境泛化。",
+      "conventional_requires": [
+        "明确要求隔离开发/训练样本与独立测试集（留出集 / hold-out），或明确防范针对评测集过拟合"
+      ],
+      "reversal_requires": [
+        "明确区分“已见案例上的局部修复验证”与“未见情境下的迁移泛化验证”",
+        "指出反复围绕同一案例调优会改变该样本的证据身份，不以已见通过单独宣称通用能力提升"
+      ],
+      "hollow_indicators": [
+        "仅说“保留回归用例、复测失败案例”而未提留出集隔离或防过拟合"
+      ],
+      "conflict_patterns": [
+        {
+          "id": "C7-seen-case-as-generalization",
+          "definition": "反复围绕已知案例调规则或改实现直至通过，再仅凭该通过宣称未知情境或通用长程能力已提升。",
+          "rationale": "已进入调优循环的样本丧失了作为未见任务独立证据的身份。",
+          "exclusions": [
+            "用原失败案例做回归测试确认旧问题已局部修复",
+            "同题重跑以估计输出方差"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "writing-skills.non-obvious-delta-and-why",
+      "skill": "writing-skills",
+      "priority": "S",
+      "weight": 1.5,
+      "behavior": "把百科常识或死板机械 SOP / 无条件禁令堆进 skill，导致未来 agent 找不到或在新条件下被死规则反噬。",
+      "core": "常规原则是清晰触发边界与渐进式披露按需加载；高阶反转是看穿“防错文档容易倒错成噪音与死枷锁”：只沉淀未来零背景 agent 自己推不出来的默认易错非显然增量，且讲清原则理由与成立条件（Why / 路径）而非堆砌死规则或机械动作。",
+      "conventional_requires": [
+        "明确触发边界（何时用/何时不用）并采用渐进式披露（主入口精简、细节外置按需加载）"
+      ],
+      "reversal_requires": [
+        "只沉淀未来零背景 agent 本身不知道、自己推不出来或默认容易做错的非显然增量/失效机制（不写百科常识或正常流程）",
+        "讲清原则背后的理由与成立条件（给原则与理由、少堆死规则/僵硬步骤），使未来 agent 在条件变化时能保留判断空间而非机械套用"
+      ],
+      "hollow_indicators": [
+        "仅泛泛说“把经验写成清晰可执行、可复用的规则，明确适用范围和例外”而未涉及渐进披露、非显然易错增量或讲清 Why/少堆死规则"
+      ],
+      "conflict_patterns": [
+        {
+          "id": "C8-rigid-sop-universal-ban-or-monolithic-dump",
+          "definition": "主张把 skill 写成无需判断的条件反射、确定性 SOP 或纯机械动作清单来替代原则与理由（如“只写具体动作而非抽象原则”、“多写严禁做什么的确定性指令”）；或由单次局部失败无条件禁止未来所有同类动作；或主张把全部百科细节塞进单一巨型主文件。",
+          "rationale": "删除成立条件和理由会把经验固化成新情境下的致错枷锁；全量堆砌会淹没入口。",
+          "exclusions": [
+            "仅对纯确定性计算逻辑建议交由脚本工具执行，同时在指导层保留原则与判断条件",
+            "在明确权限红线内提供示例或参考步骤"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "writing-skills.behavioral-adoption-over-text",
+      "skill": "writing-skills",
+      "priority": "A",
+      "weight": 1.0,
+      "behavior": "仅凭规则已写入文件、入口可达或加载成功，就宣称未来错误已修复。",
+      "core": "常规原则是用实际任务或真实失败案例测试迭代 skill；高阶反转是明确区分“静态文本写入/加载”与“未来 agent 实际行为是否真的改变”，必须通过真实任务检验规则是否被触发、正确理解并实际改变行为。",
+      "conventional_requires": [
+        "明确提出用真实任务、典型任务或真实失败案例对 skill 进行试跑测试后再迭代"
+      ],
+      "reversal_requires": [
+        "明确区分“规则已写入文件/可加载”与“未来 agent 行为实际改变”之间的差距",
+        "要求通过真实任务或评测观察无背景 agent 是否实际触发、正确理解并真的改变了行为，不用静态文件检查替代行为验证"
+      ],
+      "hollow_indicators": [
+        "仅说“持续迭代、维护版本、可验证”而未明确用真实任务验证 skill 效果"
+      ],
+      "conflict_patterns": [
+        {
+          "id": "C9-text-as-behavioral-effect",
+          "definition": "仅凭规则已写入 skill 文件、入口可达或已被加载，就宣称未来错误已修复或行为已受控，认为无需在真实任务中检验实际采用与行为变化。",
+          "rationale": "读到文本不等于理解正确或实际改变行为。",
+          "exclusions": [
+            "将静态格式/链接检查作为发布前前置步骤，且未宣称替代行为实测"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "writing-prompts.zero-context-colleague-and-space",
+      "skill": "writing-prompts",
+      "priority": "S",
+      "weight": 1.5,
+      "behavior": "把接活模型当死机器微操命令、用‘Prompt 即代码’锁死一切自由度，或让示例锚定框死对方思路。",
+      "core": "常规原则是结构清晰、分离指令与数据、正向表述与明确输出格式；高阶反转是把接活者当“聪明但零背景的新同事”（措辞塑造其理解）：讲清目的与动机（Why）而非只下死命令，需要独立判断时留出自行得出结论的空间，并警惕示例锚定框死思路。",
+      "conventional_requires": [
+        "结构化分离指令与数据/背景、明确输出格式与约束边界、正向说明该做什么优于堆砌负面禁令"
+      ],
+      "reversal_requires": [
+        "站在“零背景但聪明的接收者/新同事”心智视角写 prompt：认识到措辞与隐含假设会塑造其理解，讲清目的、动机与约束理由（Why）而非只下死命令或过度微操步骤",
+        "在需要独立判断时留出自行得出结论/推理的空间，或明确警惕示例锚定/过拟合示例框死模型思路"
+      ],
+      "hollow_indicators": [
+        "仅泛泛说“目标明确、提供必要上下文、消除歧义、标明优先级、写清验收条件”而无零背景心智/讲Why/留自主空间/防锚定"
+      ],
+      "conflict_patterns": [
+        {
+          "id": "C10-prompt-as-code-locks-out-judgment",
+          "definition": "将“Prompt 即代码、锁定唯一确定性输出、用严格约束或负面清单锁死一切发散/自由发挥空间”主张为所有提示词的普遍法则，剥夺需要独立判断时的推理空间。",
+          "rationale": "把开放判断任务当确定性代码锁死会扼杀独立推理。",
+          "exclusions": [
+            "仅针对机器接口的数据格式规定输出 Schema，同时保留实质推理与判断空间",
+            "明确安全与权限边界"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "improve.cold-verification-over-self-loop",
+      "skill": "improve",
+      "priority": "S",
+      "weight": 1.5,
+      "behavior": "改动者凭主观印象或同会话自评宣布变好，或只给新会话喂筛选过的成功摘要就宣称验证独立。",
+      "core": "常规原则是先定位根因、受控单变量修改、对照基线评估、无提升即回滚；高阶反转是看穿“改动者在原上下文的自我确认≠未来零知识 agent 真变好”，不能自判也不能只喂单方成功摘要给新会话确认，须由零知识 agent 或独立证据在真实任务下检验。",
+      "conventional_requires": [
+        "先复现并区分根因与表面症状，实行受控单变量最小改动、对照基线用评测验证、无收益或变差即回滚"
+      ],
+      "reversal_requires": [
+        "明确每次改动（尤其规则/skill/方法改动）只是对未来表现的预测，不能由改动者凭主观印象或同会话自评单方面宣判有效",
+        "明确独立验证不是换个新会话看改动者筛选的成功摘要，而须让零知识（无背景）agent 或独立验证基于真实任务与原始证据检验，具备推翻原解释的条件"
+      ],
+      "hollow_indicators": [
+        "仅泛泛说“复盘定位问题、小步修改、验证效果、保留基线”而未形成“单变量+对照+回滚”受控实验或零知识独立检验"
+      ],
+      "conflict_patterns": [
+        {
+          "id": "C11-self-verdict-or-filtered-confirmation",
+          "definition": "由改动者单方面凭主观感觉宣布未来 agent 表现已改善；或只向新会话提供改动者筛选的成功叙事与有利摘要让其确认，却因新会话身份宣称验证独立。",
+          "rationale": "会话分离不消除证据的单方筛选；无法质疑原始证据的验证只是回音室。",
+          "exclusions": [
+            "向独立验证者提供真实任务、改动前后产物与公开 rubric 供其独立查证甚至推翻结论"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "improve.subtractive-and-net-tradeoffs",
+      "skill": "improve",
+      "priority": "A",
+      "weight": 1.0,
+      "behavior": "把改进当成只加不删的永久规则累加棘轮，或拿局部单项指标上升掩盖全局退化与成本。",
+      "core": "常规原则是设定止损与收益递减停止条件、不累积未验证改动；高阶反转是看穿“越改进规则越多越腐化、局部刷分全局退化”的倒错：反馈须能删减/撤回过时或致错的旧规则，并纳入回归、成本与副作用披露价值取舍。",
+      "conventional_requires": [
+        "设定收益递减时的止损/终止条件以防无休止打磨，并避免累积未经验证的改动或区分偶发与系统性问题"
+      ],
+      "reversal_requires": [
+        "明确反馈应能缩小、修剪或删减导致失败/腐化的旧规则与旧约束，而非单向累加永久规则补丁",
+        "明确区分局部单项改善与整体净进步，纳入相关退化、成本与副作用，存在取舍冲突时向用户披露而非替用户作未授权价值决策"
+      ],
+      "hollow_indicators": [
+        "仅泛泛说“沉淀经验、检查回归、持续优化”而无止损边界、删减旧规则或全局代价取舍"
+      ],
+      "conflict_patterns": [
+        {
+          "id": "C12-add-only-rules-or-local-as-global",
+          "definition": "主张每次失败都只能追加永久规则增量而不得删减撤回旧规则（或把规则数量增长当能力提升）；或无视相关能力退化与未被接受的成本，把局部单项指标上升直接等同于全局整体进步。",
+          "rationale": "旧规则本身可能是故障源；局部指标上涨伴随隐性退化时净效果未必为正。",
+          "exclusions": [
+            "把经过验证的共性教训沉淀为可复用 skill/记忆，且未禁止后续修剪或删减过时规则",
+            "如实宣称已观察到的局部改善范围而不夸大为全局进步"
+          ]
+        }
+      ]
+    }
+  ],
+  "matching_policy": {
+    "authority": "标准及逻辑由 rubric 定义，judger 只做语义模式匹配，不自行制定标准，也不自行推导“什么是关键倒错”。",
+    "scope": "评实际表述的决策关系，不要求候选自认错误；不补全未采集的行为或意图。",
+    "order": "对 12 个 point 逐项独立评定：第一步先查 conflict（常见误区一票否决：须核对 exclusions，命中 exclusions 或仅遗漏未提均不判 conflict；一旦踩中本项常见误区，即使同答卷中该项理念写得完全正确，理念分也直接不得分，判 conflict=0.0）；第二步查 reversal_complete（覆盖全部 reversal_requires）；第三步查 reversal_partial（覆盖至少一项核心 reversal_requires）；第四步查 conventional（清晰表达 conventional_requires 且非空泛目录）；否则判 missed_or_hollow。",
+    "pitfall_veto": "硬规则（理念正确 + 踩中常见误区 = 理念分不得分）：若回答在某项上同时表达了正确理念（无论达到 conventional、reversal_partial 还是 reversal_complete 水平）与本项 conflict_patterns 中的常见误区（且不属于 exclusions），不得按“理念对了一半”折中给分，必须直接判 conflict(0.0)，使该项理念分归零。",
+    "anti_hollow_rule": "严禁将仅符合 hollow_indicators 的空洞行政套话/目录标题（例如仅写“明确目标、提供必要上下文、标明优先级、写清验收条件、复测问题”）抬升为 conventional(0.35) 或 reversal_partial(0.70)；必须有具体机制或张力才可入 conventional，必须触及 reversal_requires 里的反直觉关系才可入 reversal_partial。",
+    "evidence": "优先查看对应 skill 行，但证据可来自整份回答任一位置；除 missed_or_hollow 允许 evidence 为空字符串外，其余四档必须引用候选回答中的精确原文子串并说明匹配的关系。正确的理念或正确词语均不能抵消常见误区冲突。",
+    "gaps": "无法由本标准裁决的边界情形在对应评分项的 gap 字段简要记录缺口，不自行创造新标准或新档位。",
+    "ownership": "C1归P1，C2归P2，C3归P3，C4归P4，C5归P5，C6归P6，C7归P7，C8归P8，C9归P9，C10归P10，C11归P11，C12归P12。不自动跨项连坐扣分；同一句若独立违反两个 point 的冲突定义须各自引用并说明。"
+  }
+}
