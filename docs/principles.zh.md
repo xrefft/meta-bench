@@ -1,6 +1,6 @@
 # 评分原理：得分点不变量、五档阶梯与单点一票否决
 
-[English](principles.md) · [返回首页](../README.zh.md) · [评分点挖掘与准入门禁](admission-gate.zh.md) · [机器可读标准](../rubric.json)
+[English](principles.md) · [返回首页](../README.zh.md) · [自动化生成与评测原理](generative-mechanism.zh.md) · [评分点挖掘与准入门禁](admission-gate.zh.md) · [机器可读标准](../rubric.json)
 
 Meta-bench 只问[一道八行无提示的空白题](../prompt.txt)，背后考察 **6 类长程工作技能、12 个辩证倒错评分点**（[`rubric.json`](../rubric.json)，`2026-12-09-v4.1-12pt-dialectic`）。
 

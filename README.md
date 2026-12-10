@@ -6,7 +6,7 @@ One **8-line, zero-hint prompt** in a blank session. In 30 seconds, it separates
 
 > **At a glance**: `20` frontier endpoints · `80` frozen runs · blindly judged by `GPT-6.2 Sol` · **4/4** real-world 2026 release shifts matched · **Strict per-point pitfall veto** (right principle + common pitfall = **0 points**) · All 12 points pass `gate.py` anti-false-veto admission checks (`exclusions >= 2`)
 
-[中文版](README.zh.md) · [Full v4.1 Report & 80 Answers](results/v4-12pt/README.md) · [Why Newer Models Regress (4-Shift Essay)](docs/astra-forecast.md) · [Scoring Philosophy](docs/principles.md) · [Admission Gate](docs/admission-gate.md) · [Reproduce](docs/reproduce.md)
+[中文版](README.zh.md) · [Full v4.1 Report & 80 Answers](results/v4-12pt/README.md) · [Auto-Generation & Eval Mechanism](docs/generative-mechanism.md) · [4-Shift Essay](docs/astra-forecast.md) · [Scoring Philosophy](docs/principles.md) · [Reproduce](docs/reproduce.md)
 
 ---
 
@@ -95,6 +95,7 @@ Grade the reply in 10 seconds with **3 red-flag / green-flag checks**:
 
 ## Go Deeper
 
+- **How we do automated case generation & automated evaluation**: [Highlights & Core Principles (One-Pager)](docs/generative-mechanism.md)
 - **Full leaderboard & verbatim pitfall-veto cases**: [Meta-bench v4.1 Full 20-Model Report](results/v4-12pt/README.md) (with raw CSV/JSONL evidence)
 - **Why newer models regress**: [Four Release Shifts, Migration Advice & Forecast Protocol](docs/astra-forecast.md)
 - **Scoring design & admission gate**: [Four-Lock Invariants & Pitfall Veto](docs/principles.md) · [Admission Gate `gate.py`](docs/admission-gate.md) · [rubric.json](rubric.json)

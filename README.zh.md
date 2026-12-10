@@ -6,7 +6,7 @@
 
 > **核心速览**：`20` 个前沿模型端点 · `80` 份冻结答卷 · `GPT-6.2 Sol` 盲评 · **4/4** 对上 2026 年四次真实口碑拐点 · **单点踩坑一票否决（理念说对 + 踩中常见误区 = 0 分）** · 全 12 点通过 `gate.py` 自动化防误杀门禁（`exclusions >= 2`）
 
-[English](README.md) · [完整 v4.1 报告与 80 份原文](results/v4-12pt/README.zh.md) · [为什么新模型会变傻（四次拐点分析）](docs/astra-forecast.zh.md) · [评分原理](docs/principles.zh.md) · [准入门禁](docs/admission-gate.zh.md) · [本地复现](docs/reproduce.zh.md)
+[English](README.md) · [完整 v4.1 报告与 80 份原文](results/v4-12pt/README.zh.md) · [自动化生成与评测原理](docs/generative-mechanism.zh.md) · [四次拐点分析](docs/astra-forecast.zh.md) · [评分原理](docs/principles.zh.md) · [本地复现](docs/reproduce.zh.md)
 
 ---
 
@@ -79,6 +79,7 @@
 
 ## 继续深入
 
+- **怎么做自动化 Case 生成与自动化评测**：[核心亮点与底层原理（一页纸速览）](docs/generative-mechanism.zh.md)
 - **完整榜单与 14 条一票否决实录**：[Meta-bench v4.1 完整二十模型报告](results/v4-12pt/README.zh.md)（含 CSV/JSONL 原始盲评证据）
 - **为什么新模型跑分涨了反变傻**：[四次口碑拐点分析、升级建议与前瞻预测协议](docs/astra-forecast.zh.md)
 - **计分逻辑与自动化门禁**：[评分原理与四重不变量](docs/principles.zh.md) · [评分点准入门禁 `gate.py`](docs/admission-gate.zh.md) · [rubric.json](rubric.json)

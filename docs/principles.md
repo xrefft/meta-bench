@@ -1,6 +1,6 @@
 # Scoring Philosophy: Point Invariants, Five-Tier Ladder & Pitfall Veto
 
-[中文版](principles.zh.md) · [Back to Meta-bench](../README.md) · [Point Mining & Admission Gate](admission-gate.md) · [Machine-Readable Rubric](../rubric.json)
+[中文版](principles.zh.md) · [Back to Meta-bench](../README.md) · [Auto-Generation & Eval Mechanism](generative-mechanism.md) · [Point Mining & Admission Gate](admission-gate.md) · [Machine-Readable Rubric](../rubric.json)
 
 Meta-bench asks [one 8-line prompt with zero rubric clues](../prompt.txt) and evaluates **12 dialectical-inversion points across 6 long-horizon agent skills** ([`rubric.json`](../rubric.json), `2026-12-09-v4.1-12pt-dialectic`).
 
